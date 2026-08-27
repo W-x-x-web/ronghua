@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+
+<html data-page-node-id="yJWNfj5JXjBNQ9fx8r3b06" lang="zh-CN">
+<head data-page-node-id="IK0q5RbNcghjM1KPildSWe">
+<script data-page-node-id="Tv7SmxVzp3DUYYBTECNfTA" src="./inject.js"></script>
+<meta data-page-node-id="xnbycTNW42ujOM0obdA3Be" charset="UTF-8">
+<meta data-page-node-id="NYovuJAvTMOKpxFlCuUiRj" content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title data-page-node-id="JGnKllLNtApbcxpd2rRuHe" data-pnid-children="8cSfZ137aiMYKqykWhhanA">绒华云展馆 · 绒花线上展馆</title>
+<style data-page-node-id="peygiq2E27rqEQy6UvwWxA" data-pnid-children="aqyUNFOCVdn9UOAKlUbwAj">
+:root{
+  --bg:#faf7f0; --ink:#3a3230; --sub:#7a6f66; --card:#fffdf8;
+  --line:#e9dfcd; --accent:#a63a3a; --accent-soft:#f6e7e2; --gold:#c8a45c;
+  --green:#3c7a4e; --red:#c0392b; --shadow:0 2px 12px rgba(90,70,40,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.96);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.8rem;padding:.6rem 1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.05rem;letter-spacing:.12em}
+.brand svg{flex:0 0 auto}
+.top-tools{margin-left:auto;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.sync-dot{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;color:var(--sub);border:1px solid var(--line);
+  border-radius:999px;padding:.15rem .6rem;background:var(--card)}
+.sync-dot i{width:.55rem;height:.55rem;border-radius:50%;background:#9aa;flex:0 0 auto}
+.sync-dot.ok i{background:var(--green)} .sync-dot.busy i{background:var(--gold)} .sync-dot.off i{background:#b0524a}
+.tool-btn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;font-size:.95rem;font-weight:600}
+.tool-btn:active{transform:scale(.96)}
+.swatches{display:flex;gap:.35rem;align-items:center}
+.swatch{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.swatch.on{border-color:var(--ink)}
+.offline-bar{display:none;background:#fdf1e3;color:#8a5a1a;font-size:.85rem;padding:.45rem 1rem;text-align:center}
+.offline-bar.show{display:block}
+/* ---------- 导航 ---------- */
+.tabs{display:flex;gap:.3rem;padding:.45rem .8rem;background:var(--bg);position:sticky;top:57px;z-index:49;overflow-x:auto}
+.tabs button{flex:1;min-height:44px;min-width:64px;border:1px solid var(--line);background:var(--card);color:var(--sub);
+  border-radius:10px;cursor:pointer;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:.3rem;white-space:nowrap}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+main{max-width:1080px;margin:0 auto;padding:.9rem 1rem 2rem}
+section.tab{display:none}
+section.tab.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2.sec{font-size:1.25rem;margin:.6rem 0 .8rem;display:flex;align-items:center;gap:.5rem}
+h2.sec svg{flex:0 0 auto}
+.hint{font-size:.85rem;color:var(--sub);margin-bottom:.7rem}
+/* ---------- 卡片 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;box-shadow:var(--shadow)}
+.grid{display:grid;gap:.8rem}
+.grid.g2{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.grid.g3{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.grid.g4{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+/* ---------- 今日导览 ---------- */
+.today{border:1px solid var(--gold);background:linear-gradient(135deg,#fdf9ef,#fbf3e2);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.today h3{font-size:1.05rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.today-item{display:flex;align-items:flex-start;gap:.55rem;padding:.5rem 0;border-top:1px dashed var(--line);font-size:.92rem}
+.today-item:first-of-type{border-top:none}
+.today-item .tag{flex:0 0 auto;font-size:.72rem;padding:.1rem .45rem;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-top:.2rem}
+.today-item.urge .tag{background:#fbe4e1;color:var(--red)}
+.today-item button{margin-left:auto;flex:0 0 auto}
+.mini-btn{min-height:44px;padding:0 .9rem;border:none;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;font-size:.88rem;display:inline-flex;align-items:center;gap:.3rem}
+.mini-btn.ghost{background:var(--card);color:var(--accent);border:1px solid var(--accent)}
+.mini-btn:active{transform:scale(.97)}
+/* ---------- 首页概览 ---------- */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;align-items:stretch}
+.hero .card p{font-size:.92rem;color:var(--sub);margin-bottom:.5rem}
+.hero .card p b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem;text-align:center}
+.stat b{display:block;font-size:1.35rem;color:var(--accent)}
+.stat span{font-size:.78rem;color:var(--sub)}
+.backup-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+/* ---------- 展品 ---------- */
+.filter-bar{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.9rem}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.chips .lab{font-size:.82rem;color:var(--sub);min-width:3.2em}
+.chip{min-height:44px;padding:0 .85rem;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  color:var(--sub);cursor:pointer;font-size:.88rem;display:inline-flex;align-items:center;gap:.3rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ex-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s}
+.ex-card:active{transform:scale(.98)}
+.ex-art{height:150px;display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(circle at 50% 38%,var(--accent-soft),transparent 70%),linear-gradient(#fbf7ee,#f4ecdb)}
+.ex-body{padding:.7rem .8rem .85rem}
+.ex-body h4{font-size:1rem;margin-bottom:.25rem}
+.ex-body .meta{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.3rem}
+.badge{font-size:.72rem;padding:.08rem .5rem;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.badge.gold{background:#f7efdd;color:#96741f}
+.ex-body p{font-size:.82rem;color:var(--sub)}
+.empty-tip{text-align:center;color:var(--sub);font-size:.9rem;padding:2rem 0}
+/* ---------- 虚拟展厅 ---------- */
+.hall-bar{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;flex-wrap:wrap}
+.hall-viewport{position:relative;height:64vh;min-height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:#efe6d4;cursor:grab;touch-action:none;user-select:none}
+.hall-viewport.grabbing{cursor:grabbing}
+.hall-canvas{position:absolute;left:0;top:0;width:3000px;height:100%;will-change:transform;
+  background:
+   linear-gradient(#3d3833 0 62%,#5a4f42 62% 63%,#8b7d66 63% 100%);}
+.hall-plaque{position:absolute;top:2%;transform:translateX(-50%);color:#e9dcc0;font-size:1.4rem;letter-spacing:.45em;
+  writing-mode:vertical-rl;background:#4a4438;border:1px solid #8a7c5c;padding:1rem .45rem;border-radius:6px;opacity:.95;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:2}
+.frame{position:absolute;top:28%;width:210px;transform:translateX(-50%);cursor:pointer;text-align:center}
+.frame .fr-art{background:#fdfaf2;border:10px solid #6d5b3c;outline:3px solid #caa45c;border-radius:4px;height:190px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.frame .fr-name{margin-top:.55rem;display:inline-block;background:rgba(20,16,12,.72);color:#efdfb8;font-size:.82rem;
+  padding:.2rem .8rem;border-radius:4px;letter-spacing:.15em}
+.frame:hover .fr-art{outline-color:#e2c07a}
+.hall-tip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(20,16,12,.66);color:#f2e6c8;
+  font-size:.78rem;padding:.3rem .9rem;border-radius:999px;pointer-events:none;white-space:nowrap}
+/* ---------- 学艺 ---------- */
+.step{display:flex;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem;position:relative}
+.step .no{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:700}
+.step h4{font-size:.98rem;margin-bottom:.15rem}
+.step p{font-size:.85rem;color:var(--sub)}
+.anim-box{background:#fbf6ea;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center;overflow:hidden}
+.anim-box h4{margin-bottom:.6rem}
+.baike{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem;cursor:pointer;position:relative;min-height:118px}
+.baike .q{font-size:.9rem;font-weight:600;color:var(--accent);margin-bottom:.35rem}
+.baike .a{font-size:.84rem;color:var(--sub);display:none}
+.baike.open .a{display:block}
+.baike .flip-hint{position:absolute;right:.7rem;top:.7rem;color:var(--gold)}
+.person{display:flex;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem;align-items:flex-start}
+.person .ava{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center}
+.person h4{font-size:.95rem}
+.person .era{font-size:.75rem;color:var(--gold);margin-bottom:.2rem}
+.person p{font-size:.83rem;color:var(--sub)}
+/* ---------- 小绒知道 ---------- */
+.chat-box{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;height:400px}
+.chat-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.msg{max-width:82%;padding:.55rem .8rem;border-radius:12px;font-size:.88rem;white-space:pre-wrap}
+.msg.bot{background:#f4ede0;border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--accent);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chat-input{display:flex;gap:.5rem;padding:.6rem;border-top:1px solid var(--line)}
+.chat-input input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 .8rem;font-size:16px;background:#fff}
+.chat-input input:focus{outline:2px solid var(--accent-soft)}
+.quick-q{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 .6rem .6rem}
+.quick-q .chip{min-height:38px;font-size:.8rem}
+/* ---------- 闯关 ---------- */
+.quiz-head{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+.lv-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem;margin-bottom:1rem}
+.lv-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem}
+.lv-card h4{display:flex;align-items:center;gap:.4rem;margin-bottom:.3rem}
+.lv-card p{font-size:.82rem;color:var(--sub);margin-bottom:.6rem}
+.lv-card .score-mark{font-size:.8rem;color:var(--green);font-weight:700}
+.quiz-panel{display:none}
+.quiz-panel.on{display:block}
+.q-progress{display:flex;gap:.35rem;margin-bottom:.7rem}
+.q-progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.q-progress i.done{background:var(--accent)}
+.q-text{font-size:1.05rem;font-weight:600;margin-bottom:.8rem}
+.opts{display:grid;gap:.55rem}
+.opt{min-height:48px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;
+  padding:.55rem .9rem;font-size:.95rem;cursor:pointer;display:flex;align-items:center;gap:.55rem}
+.opt .key{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.opt.right{border-color:var(--green);background:#eef6ef}
+.opt.wrong{border-color:var(--red);background:#fbeeed}
+.opt[disabled]{cursor:default;opacity:.92}
+/* ---------- 荣誉榜 ---------- */
+.honor-table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--card);border-radius:12px;overflow:hidden}
+.honor-table th{background:#f4ede0;color:var(--sub);font-weight:600;padding:.55rem .6rem;text-align:left;font-size:.8rem}
+.honor-table td{padding:.55rem .6rem;border-top:1px solid var(--line);vertical-align:middle}
+.honor-table .hb-name{font-weight:600 }
+.honor-table .hb-score{color:var(--accent);font-weight:700}
+.honor-table .hb-cert{font-size:.8rem}
+.honor-table .hb-cert.yes{color:var(--green);font-weight:600}
+.sample-chip{font-size:.7rem;background:#eee6d3;color:#96741f;border-radius:5px;padding:.05rem .4rem;margin-left:.3rem}
+/* ---------- 弹窗 ---------- */
+.modal-mask{position:fixed;inset:0;background:rgba(30,24,18,.5);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-mask.on{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:1.2rem;position:relative}
+.modal h3{margin-bottom:.6rem;font-size:1.1rem}
+.modal .close{position:absolute;right:.6rem;top:.6rem}
+.field{margin-bottom:.8rem}
+.field label{display:block;font-size:.85rem;color:var(--sub);margin-bottom:.3rem}
+.field input[type=text],.field select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 .8rem;font-size:16px;background:#fff}
+.form-summary{font-size:.9rem;background:#f7f1e3;border-radius:10px;padding:.6rem .8rem;margin-bottom:.8rem}
+.form-summary b{color:var(--accent)}
+.cert-svg-box{border:1px solid var(--gold);border-radius:12px;padding:.4rem;background:#fffdf6}
+.cert-svg-box svg{width:100%;height:auto;display:block}
+/* ---------- 移动端 ---------- */
+@media (max-width:768px){
+  .hero{grid-template-columns:1fr}
+  .tabs{position:fixed;bottom:0;left:0;right:0;top:auto;background:rgba(250,247,240,.98);border-top:1px solid var(--line);
+    padding:calc(.35rem + env(safe-area-inset-bottom)) .4rem .35rem;z-index:60}
+  .tabs button{flex-direction:column;gap:.05rem;font-size:.72rem;min-height:52px}
+  .frame{width:150px;top:24%}
+  .frame .fr-art{height:130px;border-width:7px}
+  .hall-plaque{font-size:1rem;letter-spacing:.3em;padding:.8rem .3rem;top:1%}
+  .person{flex-direction:row}
+  .honor-wrap{overflow-x:auto}
+  .honor-table{min-width:560px}
+}
+
+/* ---------- 国际驿站 ---------- */
+.intro-table{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--card)}
+.intro-table th,.intro-table td{padding:.5rem .6rem;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+.intro-table th{white-space:nowrap;color:var(--accent);width:96px;font-weight:600}
+.intro-table .en{color:var(--sub)}
+.script-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin:.8rem 0;box-shadow:var(--shadow)}
+.script-box h4{margin-bottom:.2rem}
+.script-en{font-size:.95rem;line-height:1.75;color:var(--ink);background:var(--bg);border-left:3px solid var(--accent);padding:.65rem .85rem;border-radius:0 8px 8px 0;margin:.6rem 0;font-style:italic}
+.tip-list{list-style:none;display:grid;grid-gap:.5rem;margin-top:.6rem}
+.tip-list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem;font-size:.92rem;display:flex;gap:.5rem}
+.tip-list li b{color:var(--accent);white-space:nowrap}
+.video-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem;display:flex;flex-direction:column;gap:.4rem;box-shadow:var(--shadow)}
+.video-card .vc-art{height:86px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.video-card h4{font-size:.98rem}
+.video-card p{font-size:.85rem;color:var(--sub);flex:1}
+.video-card .vc-acts{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.video-form{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:.8rem}
+.video-form input{flex:1;min-width:170px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 .7rem;font-size:16px;background:#fff}
+.video-form input:focus{outline:none;border-color:var(--accent)}
+.mini-btn:disabled{opacity:.55;cursor:not-allowed}
+.copy-ok{color:var(--green);font-size:.8rem;margin-left:.4rem}
+@media (max-width:768px){
+  .video-form{flex-direction:column}
+  .video-form input{width:100%}
+}
+/* ---------- 集思广益 ---------- */
+.sug-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:1rem;align-items:start}
+@media (max-width:768px){.sug-layout{grid-template-columns:1fr}}
+.sug-form{display:flex;flex-direction:column;gap:.65rem}
+.sug-form label{font-size:.85rem;color:var(--sub);font-weight:600}
+.sug-form input,.sug-form select,.sug-form textarea{
+  width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;
+  padding:.55rem .7rem;font-size:16px;background:#fff;color:inherit;font-family:inherit;
+  box-sizing:border-box}
+.sug-form input:focus,.sug-form select:focus,.sug-form textarea:focus{outline:none;border-color:var(--accent)}
+.sug-form textarea{min-height:110px;resize:vertical}
+.sug-row2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+@media (max-width:480px){.sug-row2{grid-template-columns:1fr}}
+.sug-wall{display:flex;flex-direction:column;gap:.65rem;max-height:560px;overflow-y:auto;padding-right:.2rem}
+.sug-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
+.sug-item h5{margin:0 0 .3rem;font-size:1rem}
+.sug-item p{margin:0;font-size:.88rem;color:var(--sub);line-height:1.55}
+.sug-meta{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-top:.55rem;font-size:.78rem;color:var(--sub)}
+.badge.st{background:var(--accent-soft);color:var(--accent)}
+.badge.ad{background:#e7f2e6;color:#2f6b3a}
+.badge.pl{background:#f7efdd;color:#a06a14}
+.sug-empty{color:var(--sub);text-align:center;padding:1.4rem .5rem;font-size:.9rem}
+</style>
+</head>
+<body data-page-node-id="c7jxp8KswVYT03t7IR3x1R">
+
+<!-- 顶栏 -->
+<header data-page-node-id="oyTGtn3qyqyMUz2pWikZm6" class="topbar">
+  <div data-page-node-id="Xi2iR80JUGovUzoKv0FosC" class="brand">
+    <svg data-page-node-id="dQazaCbU4PCbsTFFB3lJdN" aria-hidden="true" height="26" viewBox="0 0 26 26" width="26"><g data-page-node-id="lBvFBzSHWVyCSD0S2cFw31" fill="none"><path data-page-node-id="41nIL4cif1Fwb3oW6muiV6" d="M13 3c1.8 0 3 1.6 3 3.4 0 .6-.15 1.1-.4 1.6 2-.9 4.4-.2 5.3 1.6.9 1.7.1 3.8-1.6 4.8 2 .3 3.5 2 3.4 4-.1 2-1.8 3.5-3.9 3.5-.7 0-1.3-.15-1.9-.4.9 1.8.3 4-1.4 5-1.8 1-4.1.4-5.1-1.3h-.1c-1 1.7-3.3 2.3-5.1 1.3-1.7-1-2.3-3.2-1.4-5-.6.25-1.2.4-1.9.4-2.1 0-3.8-1.5-3.9-3.5-.1-2 1.4-3.7 3.4-4-1.7-1-2.5-3.1-1.6-4.8.9-1.8 3.3-2.5 5.3-1.6-.25-.5-.4-1-.4-1.6C10 4.6 11.2 3 13 3z" fill="var(--accent)" opacity=".18"/><circle data-page-node-id="LE5POplTDvOCPxzQEwyoLs" cx="13" cy="13" fill="var(--accent)" r="4.2"/><circle data-page-node-id="Gcnbi2OxSYf7VqUQj5xIpt" cx="13" cy="13" fill="#f6e7c8" r="1.8"/></g></svg>
+    绒华云展馆
+  </div>
+  <div data-page-node-id="UcpR1d6BfLgysNbqvbjXP6" class="top-tools">
+    <span data-page-node-id="isIa6IgquAfc93pNmxmRDT" class="sync-dot" id="syncDot"><i data-page-node-id="NwdtqKGCTQP3BUMqGPYtrg"></i><span data-page-node-id="upWsmLehLiAwJhTf29jTm0" id="syncText">加载中</span></span>
+    <button data-page-node-id="OLAm3AehoTNV1MKKd2zYzp" class="tool-btn" id="fontMinus" title="减小字号 / Smaller text">A-</button>
+    <button data-page-node-id="co9u2C4xJvIVL36HgrHSj6" class="tool-btn" id="fontPlus" title="增大字号 / Larger text">A+</button>
+    <button data-page-node-id="pO2pdeCkjF3hNSgSdYzUbf" class="tool-btn" id="langToggle" title="中英切换 / Switch language">中/EN</button>
+    <span data-page-node-id="S221Q2Jin6bKss2xp6gpBq" class="swatches">
+      <span data-page-node-id="sevba8YDB8rtlOyoxtUJPF" class="swatch on" data-theme="hong" title="绛红" style="background:#a63a3a"></span>
+      <span data-page-node-id="jFgyFzg3a5z3K6grEl65NI" class="swatch" data-theme="qing" title="黛青" style="background:#2f5d62"></span>
+      <span data-page-node-id="fEoznk6ClPc1BnOO4FymP3" class="swatch" data-theme="jin" title="鎏金" style="background:#b8860b"></span>
+    </span>
+  </div>
+</header>
+<div data-page-node-id="czEYv5AAbalaz8gigBoH8x" class="offline-bar" id="offlineBar">离线模式：互动记录暂存本机，恢复联网后自动同步</div>
+
+<!-- 导航 -->
+<nav data-page-node-id="kjC0yutBN4iQxnISHUcs9R" class="tabs" id="tabs">
+  <button data-page-node-id="wwTpXMhk0WABmgDm7JkCkl" class="on" data-tab="home"><svg data-page-node-id="STTe4aj68F6svxU51pHWPK" fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><path data-page-node-id="DaQYNojf5m6XgWwdj140Ba" d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>导览</button>
+  <button data-page-node-id="AkPEyYd9i2HeSTTXhytV7N" data-tab="exhibit"><svg data-page-node-id="PIxoMeUkszk460agBMvIpc" fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><rect data-page-node-id="uBRHv8pSe5e9eVqT1FBWoB" height="14" rx="2" width="18" x="3" y="4"/><path data-page-node-id="7s8GsnbE7eH6yhqkS3I888" d="M7 20h10M9 9l2 3 2-3"/></svg>展品</button>
+  <button data-page-node-id="GOTs02ZPPOaYXZ9evHMDoA" data-tab="hall"><svg data-page-node-id="EZpWtnsLNoRoDKcmFiDuAL" fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><rect data-page-node-id="1irj539YgM55wGFBJl16eb" height="12" rx="2" width="20" x="2" y="6"/><circle data-page-node-id="j5FwkFBRq6ndbWJSy1Hyoy" cx="9" cy="12" r="2.4"/><path data-page-node-id="y09mQmwj7hajQbArYNUyy2" d="M14 10h5M14 14h5"/></svg>展厅</button>
+  <button data-page-node-id="UCQNoo4JuBpVbY1NdbTfLY" data-tab="learn"><svg data-page-node-id="1UHR8V0zgRabNBoEzwhMvB" fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><path data-page-node-id="zq8bafFD83jRh4hJCG7TTs" d="M4 5h7v15H6a2 2 0 01-2-2zM13 5h7v13a2 2 0 01-2 2h-5z"/></svg>学艺</button>
+  <button data-page-node-id="TfojsbrsCeXqLA9bHOjkUy" data-tab="quiz"><svg data-page-node-id="FUcd2rCcFUptQGypP3EZ9o" fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><circle data-page-node-id="TGb33dIkk1uhVZIRKvRmCb" cx="12" cy="12" r="9"/><path data-page-node-id="pF8hRzqJJtjhSqvRIkAMKd" d="M9.5 9a2.5 2.5 0 115 .5c0 1.5-2.5 1.8-2.5 3.5M12 17h.01"/></svg>闯关</button>
+  <button data-page-node-id="sZqKM0w5AX4d1koLhhiJbJ" data-tab="intl"><svg data-page-node-id="EAHbujrR57g6AVmO2KFXDM" fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><circle data-page-node-id="eq8tY8NIlMhRKawoi6ZlGX" cx="12" cy="12" r="9"/><path data-page-node-id="u0CGJM7gJrH273EHtpiJPE" d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>国际</button>
+  <button data-page-node-id="OY3wF3rGe79fmvwEKLm9Z4" data-tab="suggest"><svg data-page-node-id="oXZkcb9AX7P1U8AU0irnXx" fill="none" height="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18"><path data-page-node-id="U5IZkDF5OVL5xNIYAeRrPA" d="M9 18h6M10 21h4"/><path data-page-node-id="9M90RxfILlrqxbFDBuU2ew" d="M12 3a6 6 0 00-4 10.5c.8.7 1.3 1.5 1.5 2.5h5c.2-1 .7-1.8 1.5-2.5A6 6 0 0012 3z"/></svg>建言</button>
+</nav>
+
+<main data-page-node-id="T6iI4JBuukg2hgcSQpdsxP">
+<!-- ================ 导览首页 ================ -->
+<section data-page-node-id="pmxyJocOWZIUk4jINDsotz" class="tab on" id="tab-home">
+  <div data-page-node-id="LVPmCnK42dE3W0hdj7ygkC" class="today" id="todayArea">
+    <h3 data-page-node-id="bANVHFpdLIqJfpQVpdY1cI"><svg data-page-node-id="5fufpB6zYR7QSVal17goNT" fill="none" height="20" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24" width="20"><circle data-page-node-id="wbbKhlbWt6TPmrwBiaqCGZ" cx="12" cy="12" r="9"/><path data-page-node-id="NTNGJ41JEeAGBHEDnZuuKH" d="M12 7v5l3 3"/></svg>今日导览</h3>
+    <div data-page-node-id="ag5JIW31HXUK7V2YOcwwGO" id="todayList"></div>
+  </div>
+
+  <h2 data-page-node-id="hGEBRbM5wDL0rvjRbl2U5f" class="sec"><svg data-page-node-id="ncFZuNbuNrRBoIrSmGP1wn" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><path data-page-node-id="Sr6O6axHWxAGfHn6T7yG0M" d="M12 2c3 3 4 6 4 9s-1.5 6-4 8c-2.5-2-4-5-4-8s1-6 4-9z"/><path data-page-node-id="5br6nbWQuC3uWJWQPH2lgd" d="M12 11a3 3 0 100 6 3 3 0 000-6z"/></svg>绒花 · 一朵开了一千年的花</h2>
+  <div data-page-node-id="J2ExCOXFv1prlLk3NcFFXq" class="hero">
+    <div data-page-node-id="kEgGX0zWdyrJYVQaOxQ1FY" class="card">
+      <p data-page-node-id="MQ2jLefT2zv4e4clCqiFVj"><b data-page-node-id="yqVrCmqVTuG50tefGBKPMq">绒花</b>是以蚕丝为肉、铜丝为骨的传统手工艺品，谐音「<b data-page-node-id="p01ZRYKOfM8gOuqhVnep16">荣华</b>」，寓有荣华富贵、吉祥如意之意。相传唐代已入宫廷，时称「宫花」，此后千年常开不败于鬓边襟上。</p>
+      <p data-page-node-id="PF5QVnvEJ2vb89PsuhsGMH"><b data-page-node-id="9yBVckyWJL4knQAT0LB6yd">作用：</b>头饰簪戴、胸针佩饰、厅堂摆件、节庆贺礼；旧时婚嫁、春节「戴花讨彩」必不可少。</p>
+      <p data-page-node-id="3ZfaSGwdCYQuDkpHZ5k850"><b data-page-node-id="D815U007nscCLlKZ09w9KA">材质：</b>优质生丝煮练成熟绒，天然染料染色，退火黄铜丝为骨，一花一叶皆手工攒制。</p>
+      <p data-page-node-id="80xF3w8Us52bqSYzeJHvRc"><b data-page-node-id="wXed4rPkes1uLZmOzpqfI0">历史故事：</b>唐代宫花鬓影、宋代簪花成风、清代《红楼梦》「送宫花」一节正是其盛景写照；南京、扬州绒花至今传习不辍，并随影视剧装再次走红。</p>
+    </div>
+    <div data-page-node-id="11shyjAGXgPAzM5HJm0VoF" class="stats">
+      <div data-page-node-id="KUzZcBhyaLrOwtdGTbknkz" class="stat"><b data-page-node-id="kFkHOn9TwGRJ0bUMz4I7cO">1000+</b><span data-page-node-id="44Npt4QCXCt4uIjwlZmhCn">年传承历史</span></div>
+      <div data-page-node-id="qTqUOpHCewJJjySDTr3TjU" class="stat"><b data-page-node-id="kuHOHQU7GDmkgS3sr480Bb">6</b><span data-page-node-id="JkYWchtV67Gb86xU1XK8zU">道核心工序</span></div>
+      <div data-page-node-id="H1MZzz9bYs4Pv2hPuNEDzo" class="stat"><b data-page-node-id="NIgTGvlAweOY4PhnmcilYJ">2</b><span data-page-node-id="NGFPr2U7TFsq405SBpWHxb">支主要流派（南京/扬州）</span></div>
+      <div data-page-node-id="4S9mpQsRaHX8ncsPvnVIrx" class="stat"><b data-page-node-id="7Mm4EsJ8BnZcuhTP0fTJXt">10</b><span data-page-node-id="QUb7TjicsyOU4wyQuDOFlt">件本期展品</span></div>
+    </div>
+  </div>
+  <div data-page-node-id="NSUHpuP8gmVAzMNmcMAGZQ" class="backup-row">
+    <button data-page-node-id="sK7pBrWrM2n9h6Dn8aJyFn" class="mini-btn ghost" id="exportBtn"><svg data-page-node-id="avlX981VQdcgMTr6erRQLL" fill="none" height="15" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="15"><path data-page-node-id="FDGLGdi9Z6xJxIgVDs9q13" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>导出 JSON 备份</button>
+    <span data-page-node-id="VKzoRMKsSIEd8PhgGxRQZO" class="hint" style="align-self:center">成绩云端自动同步 · 本按钮导出本地快照留存</span>
+  </div>
+</section>
+
+<!-- ================ 展品 ================ -->
+<section data-page-node-id="JILExf86TlkflrcNYVKSst" class="tab" id="tab-exhibit">
+  <h2 data-page-node-id="f4tihiYZM6qvjkxNEQxzOB" class="sec"><svg data-page-node-id="LKkWS8aQWZi2YUD0bHaahj" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><rect data-page-node-id="ruY0otIi6aOVvQkIerN9R5" height="14" rx="2" width="18" x="3" y="4"/><path data-page-node-id="RLBfkaJD7LX3ef2ITEVM7l" d="M3 13l5-4 4 3 3-2 6 5"/></svg>展品陈列</h2>
+  <p data-page-node-id="rMCnwyeZUED6uCxxjWbCr4" class="hint">点击展品卡可查看详情；可按「题材」与「作用」两个维度交叉筛选。</p>
+  <div data-page-node-id="o2LmpyK5qXdoFjkWBBAaq0" class="filter-bar">
+    <div data-page-node-id="Ad2sn4MtZpc8PS6GkA3GQl" class="chips" id="themeChips"><span data-page-node-id="Nawmd5VdyH4E1N77vwdrLI" class="lab">题材</span></div>
+    <div data-page-node-id="om0WncrhVT4byMCUjnzlBp" class="chips" id="usageChips"><span data-page-node-id="dw4cnLFAguvu4hHmbm3cIX" class="lab">作用</span></div>
+  </div>
+  <div data-page-node-id="h3Vhg5kt3MNtzKvfHfzNS6" class="grid g3" id="exhibitGrid"></div>
+  <p data-page-node-id="pAsUfCjrvyNjjbTYQfWZGz" class="empty-tip" id="exhibitEmpty" style="display:none">没有符合条件的展品，换个筛选组合试试</p>
+</section>
+
+<!-- ================ 虚拟展厅 ================ -->
+<section data-page-node-id="1SZIv5xmkOilGBYlmcUDsA" class="tab" id="tab-hall">
+  <h2 data-page-node-id="dPWHJoKcpIceU70CXRf02Q" class="sec"><svg data-page-node-id="LL1voERwvZuIV7r5orX9RH" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><rect data-page-node-id="oqdQUa63xmXzSe7ywYRpPY" height="12" rx="2" width="20" x="2" y="6"/><circle data-page-node-id="aSQodWmvYz1jBdI5EE7FiL" cx="9" cy="12" r="2.4"/><path data-page-node-id="9gIO34obnsk3iRFz2sVPzR" d="M14 10h5M14 14h5"/></svg>虚拟展厅</h2>
+  <div data-page-node-id="Q687g8fStuPuoeWNEDE6lq" class="hall-bar">
+    <p data-page-node-id="6LbYbnKeMz2TZoTsxXaIKZ" class="hint" style="margin:0">按住画面拖拽即可左右逛展，点击展框查看展品详情。</p>
+    <button data-page-node-id="UmFrqF3Zs9Ej67hJewnF6y" class="mini-btn ghost" id="hallReset" style="margin-left:auto">回到入口</button>
+  </div>
+  <div data-page-node-id="l8yRHxeCc7Jm8v6KeH1x3p" class="hall-viewport" id="hallViewport">
+    <div data-page-node-id="gGO47JbBPq5P1iQZ2AwgUK" class="hall-canvas" id="hallCanvas">
+      <div data-page-node-id="gtAMr7hNoYYleMTYUpb1ih" class="hall-plaque" style="left:180px">花·鸟·厅</div>
+      <div data-page-node-id="egLDpAuLQFGepH6LSbTFjW" class="hall-plaque" style="left:1250px">戏·曲·厅</div>
+      <div data-page-node-id="yceDt4X3eIleNFnMlfmEhP" class="hall-plaque" style="left:1880px">瑞·兽·果·品·厅</div>
+    </div>
+    <div data-page-node-id="5o0mMy52taW1jG8Ks8MSd4" class="hall-tip">按住拖动逛展 · 触屏/鼠标均可</div>
+  </div>
+</section>
+
+<!-- ================ 学艺 ================ -->
+<section data-page-node-id="GjYaExobYhj2ShjVxwSFDx" class="tab" id="tab-learn">
+  <h2 data-page-node-id="LsfWhPFIcM4OA4T72Bblz1" class="sec"><svg data-page-node-id="j1Tfrywzbm4ObDFWOBr4Lc" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><path data-page-node-id="vDkVGOoQt2thsKToytPDDA" d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h13"/></svg>完整工艺拆解</h2>
+  <p data-page-node-id="KEHDmlr49NQ8WCfAFuwDEE" class="hint">一朵绒花要经过以下六步核心工序、数十道细节操作，全程手工完成。</p>
+  <div data-page-node-id="XaClUGQGv2pQdUjfdqo4C1" class="grid g2" id="craftSteps"></div>
+
+  <h2 data-page-node-id="6GAFIyUE44zaherw9kwJEd" class="sec" style="margin-top:1.4rem"><svg data-page-node-id="OrBjhgbP7oCoXRsVfcks3R" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><circle data-page-node-id="5YJJO2yMvvulnsG30V6Qe3" cx="12" cy="12" r="3"/><path data-page-node-id="dtr18939vLJpuIB2nH34iZ" d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8l3 3m0-14l-3 3M8 16l-3 3"/></svg>工艺动画示意 · 勾条</h2>
+  <div data-page-node-id="gVs3Vnh91JNCTYnz59N4Gl" class="anim-box">
+    <h4 data-page-node-id="lbLvbnjYV7pIN8rz30ZmMm">铜丝夹绒 · 双手对搓成条</h4>
+    <svg data-page-node-id="rd8MDBra4mlFnRdQCpsPxI" aria-label="勾条工序动画示意" height="120" viewBox="0 0 320 120" width="320">
+      <line data-page-node-id="ZBvmiYO24v1AD2WLORfcON" stroke="#b9a06a" stroke-linecap="round" stroke-width="3" x1="20" x2="300" y1="60" y2="60"/>
+      <g data-page-node-id="cqobtNOJCk8NdqqPABesye" id="animFuzz">
+        <rect data-page-node-id="ZAyVA2CnblEmn419BRfvrL" fill="var(--accent)" height="32" opacity=".85" rx="16" width="80" x="120" y="44"/>
+        <rect data-page-node-id="kEPHg1wLEcDPXGpnt7HhVh" fill="none" height="32" rx="16" stroke="#7c2828" stroke-width="1" width="80" x="120" y="44"/>
+      </g>
+      <g data-page-node-id="2MuDrtR5OwKmxkPwTRBRCp" id="animHands">
+        <rect data-page-node-id="17OYNjbB2BkaU6hHkQyneh" fill="#e8cfa8" height="40" rx="12" stroke="#c9a97a" width="26" x="88" y="40"/>
+        <rect data-page-node-id="PbK3gOCxBcxtq58GVKrxeX" fill="#e8cfa8" height="40" rx="12" stroke="#c9a97a" width="26" x="206" y="40"/>
+      </g>
+      <path data-page-node-id="s3eaYYxXzliyncr1eNQqHN" d="M240 30l8 8m0-8l-8 8" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <text data-page-node-id="kHi04Fk3HozGaE7y5ICRJy" fill="var(--sub)" font-size="11" x="252" y="40">对搓</text>
+    </svg>
+    <style data-page-node-id="jwx8PjyElS5LNGaGnqH4qH" data-pnid-children="e9tOjyOYNy32ilaK4IJJ4h">
+      #animFuzz{animation:fuzzroll 3s ease-in-out infinite alternate}
+      @keyframes fuzzroll{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+      #animHands{animation:handsqueeze 1.5s ease-in-out infinite alternate}
+      @keyframes handsqueeze{from{transform:translateX(8px)}to{transform:translateX(-8px)}}
+    </style>
+    <p data-page-node-id="ZG1vYvkWqirQSlxRTtZaDN" class="hint">熟绒铺排入两根搓平的黄铜丝之间，捻转铜丝夹紧绒毛，搓成圆润「绒条」——这是绒花塑形的基本单元。（后续版本可替换为实拍教学视频）</p>
+  </div>
+
+  <h2 data-page-node-id="Tk0KKQGeLgsaZpeZ9ASNcP" class="sec" style="margin-top:1.4rem"><svg data-page-node-id="1S90QQXelgLpERCQGQnB2O" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><path data-page-node-id="Ge3mUBcuqFrMqyV7JyFZBW" d="M4 5h16v14H4z"/><path data-page-node-id="zY4L7RnSRuXMfyTTyc5Y1I" d="M8 9h8M8 13h5"/></svg>工艺小百科</h2>
+  <p data-page-node-id="u9mwN4wGVkjXbYHLyLIXsL" class="hint">点击卡片翻看答案。</p>
+  <div data-page-node-id="A8EnUAPHO6oYuYEGgvD1T1" class="grid g3" id="baikeGrid"></div>
+
+  <h2 data-page-node-id="isWaHSQfiqLpXJ4GfWsDeC" class="sec" style="margin-top:1.4rem"><svg data-page-node-id="06bf9YaWyjK6Swf3at33CW" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><circle data-page-node-id="qUD8pxQdjlgbSEjgV4g9HE" cx="12" cy="8" r="4"/><path data-page-node-id="jtt4WytaxrWvq8zMzezd8w" d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>历史人物与传承人</h2>
+  <div data-page-node-id="KtHc5IPsiuYlyYexguCDqB" class="grid g2" id="peopleGrid"></div>
+
+  <h2 data-page-node-id="8hzpe7zrtkUvjchtcPWXFs" class="sec" style="margin-top:1.4rem"><svg data-page-node-id="s7y2n1eP4dKDwLkAJl0Z9l" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><path data-page-node-id="f0Ft6dsun6P78No2av9Qjb" d="M21 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 0116 0z"/></svg>小绒知道 · 智能解答</h2>
+  <p data-page-node-id="Xz1E2gzGOc7JRaetlLBFXI" class="hint">关于绒花的疑问尽管问，也支持婚嫁、保养、戏曲搭配等实用问题。</p>
+  <div data-page-node-id="fRkp7Jyg1zb31azXmmXUzA" class="chat-box">
+    <div data-page-node-id="0haGaUaUByQBtrAuhoBxAH" class="chat-log" id="chatLog"></div>
+    <div data-page-node-id="J5vsVEP2lZAix3UhTKnJf4" class="quick-q" id="quickQ"></div>
+    <div data-page-node-id="FmNrktvQ5d7LDRkgwUFKEF" class="chat-input">
+      <input data-page-node-id="AbSPeGeEHeBM5fYEz9ulUX" id="chatInput" maxlength="60" placeholder="例如：绒花为什么叫荣华花？" type="text">
+      <button data-page-node-id="rcZwuaUygFkKfeAeB7JM82" class="mini-btn" id="chatSend">提问</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================ 闯关 ================ -->
+<section data-page-node-id="8hLPXiqnWb8w9weS36lZb4" class="tab" id="tab-quiz">
+  <h2 data-page-node-id="30G6h6o4ydkutBwRqHfq7Z" class="sec"><svg data-page-node-id="wlgMgOPJlgMq2flmTM3FsY" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><path data-page-node-id="o8JTDQz4aAc8uo29SVw4ir" d="M8 21h8m-4-4v4M6 4h12v7a6 6 0 01-12 0z"/><path data-page-node-id="6BvRHd0IEqbYlUCzJiSVF2" d="M9 8h.01M15 8h.01"/></svg>知识闯关</h2>
+  <p data-page-node-id="N3Qu6qyF2dJzklLcm5qtnT" class="hint">三关共 12 题，每题 25 分。三关全部完成且总分不低于 80 分，可领取电子证书（成绩实时云端保存）。</p>
+  <div data-page-node-id="euc0hakXOQwlMV0tyE9WjF" class="quiz-head">
+    <span data-page-node-id="9JfgtaSO0VPKFREvILbm4D" class="badge gold" id="totalScoreMark">当前总分：--</span>
+    <button data-page-node-id="G3B4wAMSJYr91dEl8qt9r3" class="mini-btn ghost" id="resetQuiz">重置闯关进度</button>
+  </div>
+  <div data-page-node-id="E4BDb6ouJUOagP3am9PFRV" class="lv-map" id="lvMap"></div>
+
+  <div data-page-node-id="oPWKRogWkWseuIExc5k1Ns" class="card quiz-panel" id="quizPanel">
+    <div data-page-node-id="hgpv3hWbwH3wbJEd5AWJ7U" class="q-progress" id="qProgress"></div>
+    <div data-page-node-id="YPiiG61I7VqGn6NvCkHbxM" class="q-text" id="qText"></div>
+    <div data-page-node-id="3oiU8CbmBKHc3ygoqKN2NR" class="opts" id="qOpts"></div>
+  </div>
+
+  <h2 data-page-node-id="2LlbVYfxqFK3NOiZUbu1Qw" class="sec" style="margin-top:1.4rem"><svg data-page-node-id="jkBzuUcPKxPSavduLDZFbJ" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><path data-page-node-id="u9IqPdLHo4MpqcCqoZjAsT" d="M12 15a5 5 0 100-10 5 5 0 000 10z"/><path data-page-node-id="pjDQ5fLRkBfabCnyqar27L" d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>荣誉榜</h2>
+  <p data-page-node-id="wrYqs8JYGFCcSun3Swjvg3" class="hint">数据来自云端互动记录表，多设备实时同步。带「示例」标记的是演示数据，可一键清除。</p>
+  <div data-page-node-id="lOqvuOpkmEGeOIGshnB8xV" class="honor-wrap">
+    <table data-page-node-id="SqzB7ePqJU4XTgFp4btBIu" class="honor-table">
+      <thead data-page-node-id="v1Qcz5iL2s5Cc6iYlqw4Dn"><tr data-page-node-id="8fKtVCPYIE5xkDM5xbyvhz"><th data-page-node-id="0wWqNrRvH5UA0TPgIJvNrY">昵称</th><th data-page-node-id="VIxdIplanGqWYGAAAbxsyG">关卡</th><th data-page-node-id="J3sMlRAgYXspLHLptd28zd">得分</th><th data-page-node-id="drI0ykIycWb5A9M5ycKx21">证书</th><th data-page-node-id="0hdsAkKOK9S2pMNFWeL6QI">日期</th></tr></thead>
+      <tbody data-page-node-id="mP6ZSlvgmPeLGAYhLx33Db" id="honorList">
+        <tr data-page-node-id="Au1Ik8gSmDA3UpV6mxVyEX" id="honorTpl" style="display:none">
+          <td data-page-node-id="OMMbXPhU6mrW1hnBLBjAL2" class="hb-name" data-sp-bindable="database" data-sp-database-id="q5pdsdV3vKouaHyyGhTcNh" data-sp-property="昵称"></td>
+          <td data-page-node-id="ESBFY9uZpOMxiHrwCMONNM" class="hb-level" data-sp-bindable="database" data-sp-database-id="q5pdsdV3vKouaHyyGhTcNh" data-sp-property="关卡"></td>
+          <td data-page-node-id="zyAIuHAEDELTjjPh6dhmnx" class="hb-score" data-sp-bindable="database" data-sp-database-id="q5pdsdV3vKouaHyyGhTcNh" data-sp-property="得分"></td>
+          <td data-page-node-id="lhbO5fC7QDp06nCpUxvcCb" class="hb-cert" data-sp-bindable="database" data-sp-database-id="q5pdsdV3vKouaHyyGhTcNh" data-sp-property="获得证书"></td>
+          <td data-page-node-id="fDUZChGuyw5kgARL4ujBkx" class="hb-certno" data-sp-bindable="database" data-sp-database-id="q5pdsdV3vKouaHyyGhTcNh" data-sp-property="证书编号"></td>
+          <td data-page-node-id="qNp3wdI00xw7KTJ1ULGA9p" class="hb-date" data-sp-bindable="database" data-sp-database-id="q5pdsdV3vKouaHyyGhTcNh" data-sp-property="答题日期"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div data-page-node-id="lyV4eIzKMq9ODVA0ihu9d7" class="backup-row">
+    <button data-page-node-id="SoEW5oxepB4Hvrczth5NZx" class="mini-btn ghost" id="clearSample">清除示例数据</button>
+    <button data-page-node-id="XRZ45kbrqtJmSFaQYgZtt1" class="mini-btn ghost" id="refreshHonor">刷新荣誉榜</button>
+  </div>
+</section>
+
+<!-- ================ 国际驿站 ================ -->
+<section data-page-node-id="wW174HsosJvo1lGIuAhfvb" class="tab" id="tab-intl">
+  <h2 data-page-node-id="YBfKnxNSjspFoKRfkPXeqF" class="sec"><svg data-page-node-id="N4Ko3EIt70IsPOcpgo9K3m" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><circle data-page-node-id="MAz8gvX1Jxw23FNsm08spB" cx="12" cy="12" r="9"/><path data-page-node-id="aKwLKOb6OBLu3LqNNq5xvM" d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>国际驿站 · International Corner</h2>
+  <p data-page-node-id="jfeeBzJIUwkE1qbaQP1DHf" class="hint">面向国际友人的双语讲解、介绍话术教程与英文短片。点右上角「中/EN」可切换全馆主要栏目的英文讲解。Switch to English via the 中/EN button at the top right.</p>
+
+  <div data-page-node-id="0BaI4bmaMiWQ9Jooyysfhe" class="card">
+    <h4 data-page-node-id="Ae0czLujKGu4EyQA2zpNkr">绒花英文名片 · Ronghua at a Glance</h4>
+    <div data-page-node-id="SeqvFbj9uXC6EbPS1SEgIb" style="overflow-x:auto">
+    <table data-page-node-id="HQddlvhrQQmNEbMuDq4BmO" class="intro-table">
+      <tr data-page-node-id="NI46T3ogB9x9C11sxx5OJx"><th data-page-node-id="tzs0LZkVpzJcswBsUNE4Bz">名称 Name</th><td data-page-node-id="2ZBcrxcIE7Gnk0zuDAeMkm">绒花 Ronghua（velvet flowers）</td></tr>
+      <tr data-page-node-id="XEAiwuDA2lyJ97ZbPPTBkD"><th data-page-node-id="AHhK5uN9VBSd4PhxlqAsyv">谐音 Homophone</th><td data-page-node-id="igFJO8YSVXFEiztk1lEIbx">「绒花」音同「荣华」，寓荣华富贵<span data-page-node-id="XHw7HNhawDY0OVa1QJ0b8d" class="en"> · "Ronghua" sounds exactly like "prosperity and splendor" in Chinese — wearing one is a blessing.</span></td></tr>
+      <tr data-page-node-id="8pwgP7NR1cQkfcNWRnvZTA"><th data-page-node-id="yMARA7TMwjINKLEeZTeKPt">材质 Materials</th><td data-page-node-id="LeyFF44YnpaS2E68miontL">蚕丝熟绒为肉、退火黄铜丝为骨<span data-page-node-id="2SQCOosanDbF7L4NjIch2U" class="en"> · Spun silk floss over annealed brass wire; no glue, no stitching.</span></td></tr>
+      <tr data-page-node-id="iDIZ44kz7qsE88FGDC5Joq"><th data-page-node-id="U60QZrUmnAqiFAdBHosEmn">工艺 Craft</th><td data-page-node-id="3rlpjrCyG3E83mLZ1W5f28">煮丝→染色→劈绒→勾条→打尖→传花，全程手工<span data-page-node-id="SIP7P30tUcJuXlBzjuVnVG" class="en"> · Six all-hand steps: boiling, dyeing, splitting, twisting, trimming, assembling.</span></td></tr>
+      <tr data-page-node-id="raE6b9s0egvx0Hh9zuqlf3"><th data-page-node-id="QF7QCsNPyji9wJaJBfdZSC">历史 History</th><td data-page-node-id="QZrvyC0dqwT1BR5GgW0EqP">相传始于唐代宫廷，时称「宫花」，《红楼梦》有「送宫花」一节<span data-page-node-id="pqZSBGrG7XQX2ne7msU6M2" class="en"> · Court craft since the Tang dynasty; mentioned in the classic novel Dream of the Red Chamber.</span></td></tr>
+      <tr data-page-node-id="VqEi7BvvAuefJEdPsrYn5O"><th data-page-node-id="ELFwnwTLX2MTOeDV0hu690">地位 Status</th><td data-page-node-id="AAfEmI5tfy4RigaDi5eazf">江苏省非物质文化遗产（南京绒花、扬州绒花）<span data-page-node-id="x5JX1TJHsbV8JKerz7gHPb" class="en"> · Provincial intangible cultural heritage of Jiangsu (Nanjing &amp; Yangzhou schools).</span></td></tr>
+      <tr data-page-node-id="R4IcsZRKdox3XaGAx2dCe9"><th data-page-node-id="QeQ8tFSoUBPnqPhIFyWR1D">发音 Say it</th><td data-page-node-id="tmLn3olqKYk99wTPQDfRMI">Rong-hwa（绒花）<span data-page-node-id="bYlKwiGf7qCqfuOCdmhBWo" class="en"> · stress the first syllable, "RONG-hwa".</span></td></tr>
+    </table>
+    </div>
+  </div>
+
+  <h2 data-page-node-id="hfo2O6u9kUf0Nw6wbAZ62d" class="sec" style="margin-top:1.4rem"><svg data-page-node-id="ORvKObUvHhtt0TCOJrHMUk" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><path data-page-node-id="H9BpqleyFVM4cHkCRRNP88" d="M8 21h8m-4-4v4M6 4h12v7a6 6 0 01-12 0z"/><path data-page-node-id="h3poA0VkPDGaIWWybRZckG" d="M9 8h.01M15 8h.01"/></svg>如何向国际友人介绍绒花 · How to Introduce Ronghua</h2>
+  <p data-page-node-id="gvqBWJnuXMNLntPAGZA3YB" class="hint">三步法照着讲：先定名、再讲工艺、后讲寓意。下面每一步都配好英文话术，点「复制话术」即可照读。</p>
+  <div data-page-node-id="yv31mtidUCCa3WN5emphBJ" class="grid g3">
+    <div data-page-node-id="lKQMZqhABpSYAVjW2RwDe5" class="card">
+      <h4 data-page-node-id="as4d5jd158YrXgZgsyETww">第一步 · 破冰定名</h4>
+      <p data-page-node-id="XyZLy47Y524jSWbqwQeTsc" class="hint">先给对方一个清晰的英文名和定位，避免一上来讲细节。</p>
+      <div data-page-node-id="lTc97XcKZgE8mRs2VulnT0" class="script-en" id="s1">"These are Ronghua — velvet flowers, a Chinese handicraft with over a thousand years of history."</div>
+      <button data-page-node-id="qUuoC2h17hCoDpo7cRmEfL" class="mini-btn ghost" data-copy="s1">复制话术 Copy</button>
+    </div>
+    <div data-page-node-id="JlB9PZAuevoMBYEdrA2fM8" class="card">
+      <h4 data-page-node-id="W20epCvWae5JKt6QkGpvrd">第二步 · 讲工艺</h4>
+      <p data-page-node-id="z4uFVvnmbJ2tAy9JW3UEcl" class="hint">用「蚕丝+铜丝+双手」三个词讲清材料与手法，可指馆内「学艺」页动图辅助。</p>
+      <div data-page-node-id="OwLOZIc9XMl0yRfP4B7Ymo" class="script-en" id="s2">"Artisans twist dyed silk floss around brass wires entirely by hand — no glue, no sewing. Each petal is shaped with scissors."</div>
+      <button data-page-node-id="1IFNlP3iCPWXbwUKIBg0tk" class="mini-btn ghost" data-copy="s2">复制话术 Copy</button>
+    </div>
+    <div data-page-node-id="zsVMsk0Kn6mAs6kDSBKYg3" class="card">
+      <h4 data-page-node-id="WEiAGIB0ySTTrdzVjswqPO">第三步 · 讲寓意</h4>
+      <p data-page-node-id="l0LCUOKz7XJa8H88ihDoCR" class="hint">谐音梗是最好的记忆点：绒花 = 荣华，一句讲透中国文化里的口彩。</p>
+      <div data-page-node-id="4PaXZgVmcS7014qIp7vwBX" class="script-en" id="s3">"In Chinese, 'Ronghua' sounds just like the word for prosperity. For centuries, brides and families wore these flowers to wish for a flourishing life."</div>
+      <button data-page-node-id="JhmZ5nErwvxz0K5cymiIGv" class="mini-btn ghost" data-copy="s3">复制话术 Copy</button>
+    </div>
+  </div>
+  <div data-page-node-id="Ns96zZdGyATo27K5xojxKQ" class="script-box">
+    <h4 data-page-node-id="BmD3FZqqJdtVyruuxpFa4e">30 秒完整开场白 · 30-Second Intro</h4>
+    <div data-page-node-id="xavknP7q5MlRWYQkxnTJ5m" class="script-en" id="sFull">"This is Ronghua, the velvet flower of China. It has bloomed on women's hairpins for over a thousand years, since the Tang dynasty court. Artisans spin soft silk around brass wire and shape every petal by hand — no glue, no stitches, just skill. Its name sounds like the Chinese word for prosperity, so it carries wishes for a flourishing life. Today it is a protected intangible cultural heritage, and you can see it in our virtual hall."</div>
+    <div data-page-node-id="kTw55LFBrprVw9ouSt9EU3" style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap">
+      <button data-page-node-id="Ca12LqUYHdMStf7P9zB7Db" class="mini-btn" data-copy="sFull">复制完整话术 Copy All</button>
+      <span data-page-node-id="kESBQLksLhfacwQwndfWNM" class="hint">适合导览开场、课堂展示、外宾接待。</span>
+    </div>
+  </div>
+  <div data-page-node-id="tQf9uTuQ5hbl4yIvM6bxmA" class="card">
+    <h4 data-page-node-id="DWDv0K10pgKBaISHjIdhEd">讲解小贴士 · Tips</h4>
+    <ul data-page-node-id="IwhjD8t5vm0YEYhZiHa4RN" class="tip-list">
+      <li data-page-node-id="AkMBvCxFZJONPzY39092W3"><b data-page-node-id="EUbA5FD0GIyDve3tMQDaIz">发音</b>先带读两遍 RONG-hwa，名字记住了，后面都好讲。</li>
+      <li data-page-node-id="Voja9GpofcKmWKwxCcC6M7"><b data-page-node-id="WwJQA84eS0h3PEg3TuHmo5">实物</b>有条件递上实物让对方轻触绒面——「soft as a kitten's ear」是最直观的形容。</li>
+      <li data-page-node-id="FfLjmTESfZaZ4hxYrnwhQe"><b data-page-node-id="U8iXUTZCdI7xyZrzrdihGI">对比</b>可类比西方的 artificial flowers，但强调「全手工、有谐音祝福、千年传承」三点不同。</li>
+      <li data-page-node-id="2txykjiILkNrPw3TVRV41K"><b data-page-node-id="oBQHX4Awf5DRv6UrNKNQ1a">忌讳</b>避免说 it's like felt or fake flowers；它是 silk craft，不是化纤制品。</li>
+      <li data-page-node-id="WQhQyLSnpTMHcVpiR2bZbb"><b data-page-node-id="ACYKSfofBUtsO5PQBDpoUL">延伸</b>提到《延禧攻略》《红楼梦》等影视剧时，可补一句 "You may have seen it in Chinese costume dramas."</li>
+    </ul>
+  </div>
+
+  <h2 data-page-node-id="OoSG1rUnALGDjCYtxx1EXe" class="sec" style="margin-top:1.4rem"><svg data-page-node-id="FQJIsMTyx2f4GyeSKQIqnm" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><rect data-page-node-id="VIaOaiT0TOkZIhs2Au1kvt" height="14" rx="2" width="18" x="3" y="5"/><path data-page-node-id="WkxbkuweHLzjpgI9dxjA77" d="M10 9.5l5 2.5-5 2.5z"/></svg>英文短片 · Short Films in English</h2>
+  <p data-page-node-id="jrzbL9s333Zevjflw0RMLw" class="hint">精选英文绒花短片位，链接持续补充中。制作人也可在下方自行添加短片链接（保存在本机）。</p>
+  <div data-page-node-id="eNVZz9QyTDgcLEmxa1EkQJ" class="grid g3" id="videoGrid"></div>
+  <form data-page-node-id="1YmLsqK1c0oD01c01tQ51w" class="video-form" id="videoForm">
+    <input data-page-node-id="v68GXfyNT16bxByYsfLsHU" id="videoTitle" maxlength="40" placeholder="短片标题，如：Ronghua Craft Demo" type="text">
+    <input data-page-node-id="hu3ZTulbByTVmrjNmBPnmL" id="videoUrl" maxlength="300" placeholder="短片链接 https://…" type="url">
+    <button data-page-node-id="b2WldVhcKDJUMvhK7eWRzY" class="mini-btn" type="submit">添加短片</button>
+  </form>
+</section>
+
+<!-- ================ 集思广益 ================ -->
+<section data-page-node-id="T02qjkcpFIqPsCHvFheDev" class="tab" id="tab-suggest">
+  <h2 data-page-node-id="GcRkLKeCJf3V6FE8jYGImE" class="sec"><svg data-page-node-id="BlIChyJdiRCZFZhuQq8NDQ" fill="none" height="22" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="22"><path data-page-node-id="0UlN4yivWhVboXZUp66aNj" d="M9 18h6M10 21h4"/><path data-page-node-id="nhoKVX2SiBr2W7BX1nKZ9D" d="M12 3a6 6 0 00-4 10.5c.8.7 1.3 1.5 1.5 2.5h5c.2-1 .7-1.8 1.5-2.5A6 6 0 0012 3z"/></svg>集思广益 · Open Call</h2>
+  <p data-page-node-id="m62eTUhbV5u7PMFLmxlUKs" class="hint">展馆是大家的展馆——欢迎就网站排版、栏目设定、非遗传承、非遗数字化等提出你的好主意。建议会进入云端建议库，制作团队将定期评估采纳，让绒花在数字时代越走越远。Your ideas shape the future of this museum — layout, sections, heritage and digitalization. All suggestions go to our cloud idea box.</p>
+
+  <div data-page-node-id="WRf7icXKbuOHeIPlZe6e8g" class="sug-layout">
+    <div data-page-node-id="FERjop9q3ozbMf7J8QOs1U" class="card">
+      <h4 data-page-node-id="SubY5GoAdjxyLNEpaCY5gy"><svg data-page-node-id="Fzt1op582u36K8ZPgFu5fO" fill="none" height="18" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="18"><path data-page-node-id="6SJwhlw6eyyNc3IsCJwjC2" d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg> 提出建议 · Share an Idea</h4>
+      <form data-page-node-id="PyxtfHXdRYc4nYVUXsAzl1" class="sug-form" id="suggestForm">
+        <label data-page-node-id="4ePtn3VN3VZH2j4MYVawqQ" for="sugNick">昵称 Nickname</label>
+        <input data-page-node-id="M34lH6ZrSI8xrpGc9X9k23" id="sugNick" maxlength="20" placeholder="怎么称呼你？如：小绒花" type="text">
+        <div data-page-node-id="ECskHVAVM1L0rjTGpXqwGT" class="sug-row2">
+          <div data-page-node-id="lfkSNSwfLSqI7EF71GLf6f">
+            <label data-page-node-id="3BkSTLgkWdcsFKNAat9Y3n" for="suggestType">建议类型 Type</label>
+            <select data-page-node-id="cbzfueexBvSvTR75kwOJz3" id="suggestType">
+              <option data-page-node-id="u2dDqBEcZaFoLXzTkik7Rx" value>请选择类型</option>
+            </select>
+          </div>
+          <div data-page-node-id="piYkBEUx5Auv9lXaav7oC6">
+            <label data-page-node-id="5LPQgnmkspO5ADcfjxcnam" for="sugTitle">建议标题 Title</label>
+            <input data-page-node-id="lOSkVOFjoheEBL5flESiI4" id="sugTitle" maxlength="30" placeholder="一句话概括你的点子" type="text">
+          </div>
+        </div>
+        <label data-page-node-id="2KHco40zdqkaFkTCs8LMag" for="sugBody">建议内容 Details</label>
+        <textarea data-page-node-id="Q5UX6xaTfE3YvCdvFMF4LZ" id="sugBody" maxlength="500" placeholder="展开说说：你的建议是什么？为什么这样更好？"></textarea>
+        <button data-page-node-id="cW8Vi8cNuGRjS4nxtLv3HA" class="mini-btn" id="submitSug" type="submit">提交建议 Submit</button>
+      </form>
+    </div>
+
+    <div data-page-node-id="ll4Tm175ihAVdHzKHxOsti" class="card">
+      <h4 data-page-node-id="GnkvNz1p6QxfYix662lW3w" style="display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap">
+        <span data-page-node-id="FyVq8xszFNxO5ptmKdoj1L"><svg data-page-node-id="0CKLnPM7tlNlQrnhrS4wbP" fill="none" height="18" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" width="18"><path data-page-node-id="XDTGXj3O4onwSpPkkNbYMW" d="M8 10h8M8 14h5M6 3h12v18l-4-3-4 3-4-3z"/></svg> 建议墙 · Idea Wall</span>
+        <button data-page-node-id="ztfhOBxotlSgfQItrYg2zu" class="mini-btn ghost" id="clearSugSample" type="button">清除示例建议</button>
+      </h4>
+      <div data-page-node-id="YovNtUR4Ryhfa2VnhNg2NF" class="sug-wall" id="sugList">
+        <div data-page-node-id="awJtl646XaeHKvJom6KztB" class="sug-empty">加载中…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- lint 静态模板（隐藏，运行时按需渲染） -->
+  <div data-page-node-id="LoChavWnv0NiiOP5JmzPFe" id="sugTpl" style="display:none">
+    <span data-page-node-id="obVJOkFHJxsM35hOzza3xv" data-sp-bindable="database" data-sp-database-id="87INqVTTqsZGuWbGyATDSC" data-sp-property="昵称"></span>
+    <span data-page-node-id="1LIYgLs3RJUqJg2bzaAGsi" data-sp-bindable="database" data-sp-database-id="87INqVTTqsZGuWbGyATDSC" data-sp-property="建议类型"></span>
+    <span data-page-node-id="jWs18J5c5HBJ1tr3qpbDbW" data-sp-bindable="database" data-sp-database-id="87INqVTTqsZGuWbGyATDSC" data-sp-property="建议标题"></span>
+    <span data-page-node-id="3pl8HvMsFoeJnSoIFClI7n" data-sp-bindable="database" data-sp-database-id="87INqVTTqsZGuWbGyATDSC" data-sp-property="建议内容"></span>
+    <span data-page-node-id="o9mGugWLs17mVxE4ltJMe6" data-sp-bindable="database" data-sp-database-id="87INqVTTqsZGuWbGyATDSC" data-sp-property="建议状态"></span>
+    <span data-page-node-id="f8FjGPuR27EeLwspQqt9Bk" data-sp-bindable="database" data-sp-database-id="87INqVTTqsZGuWbGyATDSC" data-sp-property="提交日期"></span>
+  </div>
+</section>
+</main>
+
+<!-- 展品详情弹窗 -->
+<div data-page-node-id="7lWPZvIvg4vRFzva1xJggS" class="modal-mask" id="exhibitModal">
+  <div data-page-node-id="KcSsxz59iUOxIfsZY8imvF" class="modal">
+    <button data-page-node-id="soKf8LbNk3AdNlEet6ZcdF" class="tool-btn close" data-close="exhibitModal">✕</button>
+    <h3 data-page-node-id="1yto0OaluHU0M6rn3dOcDX" id="emTitle"></h3>
+    <div data-page-node-id="XVRcIslkzClUQdlIU4copP" class="ex-art" id="emArt" style="height:190px; border-radius:12px"></div>
+    <div data-page-node-id="LczQl6dpsG7I1Czp9KpKwN" class="meta" id="emMeta" style="margin:.7rem 0"></div>
+    <p data-page-node-id="O75vRP9SZ0bzsrgMMFmAQd" class="hint" id="emDesc" style="margin:0"></p>
+  </div>
+</div>
+
+<!-- 闯关结果弹窗（含记录表单） -->
+<div data-page-node-id="l6xU10BWstPrcfZDJiXvUS" class="modal-mask" id="resultModal">
+  <div data-page-node-id="R1ycbmCFe4EjFtsOuCtzLk" class="modal">
+    <button data-page-node-id="TBYQlxcKw9nR0KjIHcj4Uq" class="tool-btn close" data-close="resultModal">✕</button>
+    <h3 data-page-node-id="t9tVSOY1mIYPISXES4GQMS">本关完成</h3>
+    <div data-page-node-id="FZXSvdWxaZ9roVj2NSHdQC" class="form-summary" id="resultSummary"></div>
+    <form data-page-node-id="nStlJC6XEp94ETlTbDb3Ig" id="quizForm">
+      <div data-page-node-id="5U180TKV1MuXvcCLthOwhP" class="field">
+        <label data-page-node-id="Ct0IsjuoIhlYNvZVeU8E1i" for="nickname">你的昵称（将展示在荣誉榜）</label>
+        <input data-page-node-id="CJ89rMuxFdIcMX22Q3Vr9r" id="nickname" maxlength="12" name="nickname" placeholder="如：爱花的藕" required type="text">
+      </div>
+      <div data-page-node-id="4T31VwoYQJfMZKUZwHh3bW" class="field">
+        <label data-page-node-id="ycDjIf48OfHx9zBc6WYPps" for="level">记录关卡</label>
+        <select data-page-node-id="VQcQYqsh48MbhCeEp5dhDC" id="level" name="level"><option data-page-node-id="iTOZOnaBZvxkGiApYlfGg4" value>请选择</option></select>
+      </div>
+      <input data-page-node-id="7mmfvrJNwyCPhssy1aNTYM" name="score" type="hidden" value="0">
+      <input data-page-node-id="lknMQbFY3XuQRIhsNAFfiq" name="certified" type="hidden" value>
+      <input data-page-node-id="EuzIANYjNnt6uuA5zoNznS" name="certno" type="hidden" value>
+      <input data-page-node-id="RfVYD7fER5Qdwywbl9R6p8" name="quizdate" type="hidden" value>
+      <button data-page-node-id="LnYb9d80ru3XpKAHrLnhD5" class="mini-btn" id="submitQuiz" type="submit" style="width:100%; min-height:48px; justify-content:center">保存成绩</button>
+    </form>
+    <button data-page-node-id="HQ1E2fucodZnAIejDxvtlC" class="mini-btn ghost" id="skipSave" style="width:100%; min-height:48px; justify-content:center; margin-top:.55rem">暂不保存，继续逛展</button>
+  </div>
+</div>
+
+<!-- 电子证书弹窗 -->
+<div data-page-node-id="Vg8lgBxdU8JOuWB9DLox8A" class="modal-mask" id="certModal">
+  <div data-page-node-id="1ifJq92PhNzyFEm7ieB4hw" class="modal">
+    <button data-page-node-id="u83wwdvTgW8WcrTGBb2V7e" class="tool-btn close" data-close="certModal">✕</button>
+    <h3 data-page-node-id="ogsUU6yu4CR1NpNdLq2J7w">恭喜获得电子证书</h3>
+    <div data-page-node-id="Vu5yrQ4Z58TGPAfoSyjwKD" class="cert-svg-box" id="certBox"></div>
+    <div data-page-node-id="7B7PKq2YThcTtv2WNVeqgJ" class="backup-row">
+      <button data-page-node-id="DvXpTpBHKQgpulkMzbxXB0" class="mini-btn" id="certDownload">下载证书（SVG）</button>
+    </div>
+  </div>
+</div>
+
+<script data-page-node-id="1Ru0ohMahSwVYdWSzEhiTK" data-pnid-children="XGPd7319WMusIzLKnIsOoE">
+/* =========================================================
+   绒华云展馆 · 第一期（介绍 / 展示 / 虚拟展厅 / 知识闯关）
+   数据：资料库数据表云端同步（荣誉榜/成绩），设置本地缓存
+   ========================================================= */
+(function(){
+"use strict";
+var LS_SETTINGS='wb_ronghua_exhibit_settings', LS_QUIZ='wb_ronghua_exhibit_quiz', LS_FORM='wb_ronghua_exhibit_formcache';
+var DATABASE_ID='q5pdsdV3vKouaHyyGhTcNh';
+var dbReady=false, hasSDK=false;
+try{hasSDK=!!(window.__SMART_PAGE__&&window.__SMART_PAGE__.database);}catch(e){hasSDK=false;}
+
+function $(id){return document.getElementById(id);}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function load(k,d){try{var s=localStorage.getItem(k);return s?JSON.parse(s):d;}catch(e){return d;}}
+
+/* ---------- 主题与字号 ---------- */
+var THEMES={hong:{accent:'#a63a3a',soft:'#f6e7e2'},qing:{accent:'#2f5d62',soft:'#e3edec'},jin:{accent:'#b8860b',soft:'#f7efdd'}};
+var settings=load(LS_SETTINGS,{scale:1,theme:'hong',lang:'zh'});
+var LANG=(settings.lang==='en')?'en':'zh';
+function applySettings(){
+  var t=THEMES[settings.theme]||THEMES.hong;
+  document.documentElement.style.setProperty('--accent',t.accent);
+  document.documentElement.style.setProperty('--accent-soft',t.soft);
+  document.documentElement.style.fontSize=(16*settings.scale)+'px';
+  var sw=document.querySelectorAll('.swatch');
+  for(var i=0;i<sw.length;i++){sw[i].className='swatch'+(sw[i].getAttribute('data-theme')===settings.theme?' on':'');}
+  store(LS_SETTINGS,settings);
+}
+$('fontMinus').onclick=function(){settings.scale=Math.max(.8,Math.round((settings.scale-.0625)*100)/100);applySettings();};
+$('fontPlus').onclick=function(){settings.scale=Math.min(1.3,Math.round((settings.scale+.0625)*100)/100);applySettings();};
+var sws=document.querySelectorAll('.swatch');
+for(var i=0;i<sws.length;i++){sws[i].onclick=function(){settings.theme=this.getAttribute('data-theme');applySettings();};}
+applySettings();
+
+/* ---------- 同步状态 ---------- */
+function syncState(s,txt){
+  var d=$('syncDot');d.className='sync-dot '+s;$('syncText').textContent=txt;
+  $('offlineBar').className='offline-bar'+(s==='off'?' show':'');
+}
+
+/* ---------- Tab 切换 ---------- */
+var tabs=document.querySelectorAll('#tabs button');
+for(var ti=0;ti<tabs.length;ti++){tabs[ti].onclick=function(){
+  var name=this.getAttribute('data-tab');
+  for(var j=0;j<tabs.length;j++){tabs[j].className=(tabs[j]===this?'on':'');}
+  var secs=document.querySelectorAll('section.tab');
+  for(var k=0;k<secs.length;k++){secs[k].className='tab'+(secs[k].id==='tab-'+name?' on':'');}
+  window.scrollTo(0,0);
+};}
+
+/* =========================================================
+   展品数据（SVG 插画全内联）
+   ========================================================= */
+function motif(type,c1,c2){
+  var s='<svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">';
+  if(type==='flower'){
+    for(var a=0;a<6;a++){s+='<ellipse cx="50" cy="28" rx="12" ry="22" fill="'+c1+'" opacity=".9" transform="rotate('+a*60+' 50 50)"/>';}
+    s+='<circle cx="50" cy="50" r="11" fill="'+c2+'"/><circle cx="50" cy="50" r="4.5" fill="#fff8e8"/>';
+  }else if(type==='bird'){
+    s+='<path d="M50 20c14 0 24 10 24 24 0 16-12 30-30 34 3-6 3-10 1-13-11-2-19-11-19-21 0-14 10-24 24-24z" fill="'+c1+'"/>'
+      +'<path d="M38 38c4-8 12-12 20-10-7 1-13 5-16 12z" fill="'+c2+'"/>'
+      +'<path d="M74 42l10-4-9 9z" fill="#e0a33c"/><circle cx="62" cy="36" r="3" fill="#3a3230"/>'
+      +'<path d="M46 72c8 4 16 4 22 1" stroke="'+c2+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  }else if(type==='mask'){
+    s+='<path d="M50 14c20 0 30 14 30 32 0 22-14 40-30 40S20 68 20 46c0-18 10-32 30-32z" fill="'+c1+'"/>'
+      +'<path d="M34 42c5-6 12-6 16-2-5 1-10 4-12 9zM66 42c-5-6-12-6-16-2 5 1 10 4 12 9z" fill="#fdf6e6"/>'
+      +'<circle cx="40" cy="45" r="3.4" fill="#3a3230"/><circle cx="60" cy="45" r="3.4" fill="#3a3230"/>'
+      +'<path d="M42 62c4 5 12 5 16 0" stroke="'+c2+'" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+      +'<path d="M50 14v10M50 76v10" stroke="'+c2+'" stroke-width="4" stroke-linecap="round"/>';
+  }else if(type==='fruit'){
+    s+='<circle cx="36" cy="60" r="17" fill="'+c1+'"/><circle cx="64" cy="60" r="17" fill="'+c2+'"/>'
+      +'<circle cx="50" cy="38" r="17" fill="'+c1+'" opacity=".85"/>'
+      +'<path d="M50 20c3-6 9-8 14-7-3 1-7 4-8 9z" fill="#5c8a4e"/><circle cx="44" cy="34" r="2" fill="#fff" opacity=".6"/>';
+  }else{ /* dragon 瑞兽 */
+    s+='<path d="M28 66c2-22 14-34 32-36l-6-10 14 8 10-6-2 12c8 6 12 16 10 26-2-4-8-8-14-8-10 0-16 6-24 6-8 0-14-2-20 8z" fill="'+c1+'"/>'
+      +'<circle cx="60" cy="42" r="2.6" fill="#fff"/><path d="M30 68c14 8 30 8 42 0" stroke="'+c2+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      +'<path d="M24 70l-6 8M38 76l-2 9M54 78l2 9" stroke="'+c2+'" stroke-width="3" stroke-linecap="round"/>';
+  }
+  return s+'</svg>';
+}
+var EXHIBITS=[
+ {id:1,name:'喜上眉梢',nameEn:'Magpie on Plum',theme:'花鸟',usage:'摆件',motif:'bird',c1:'#b3402f',c2:'#f0c46a',desc:'红梅枝头立喜鹊，「喜上眉梢」是绒花最经典的喜庆题材，常置厅堂博古架，寓意好事临门。',descEn:'A magpie on a red plum branch — the classic "joy at the door" motif, displayed on hall shelves to welcome good news.'},
+ {id:2,name:'国色天香·牡丹',nameEn:'Peony',theme:'花鸟',usage:'头饰',motif:'flower',c1:'#c8506b',c2:'#f2cf6b',desc:'鬓边一朵大绒牡丹，层层绒瓣饱满圆润，是唐代「宫花」遗韵的代表，婚嫁簪戴首选。',descEn:'A full-blown velvet peony for the hair — heir of Tang court flowers, first choice for brides.'},
+ {id:3,name:'并蒂莲开',nameEn:'Twin Lotus',theme:'花鸟',usage:'胸针',motif:'flower',c1:'#e0849f',c2:'#f6e3ac',desc:'并蒂莲寓意夫妻恩爱、百年好合，作胸针佩戴于喜服之上，柔和的绒面不伤绸缎。',descEn:'Twin lotus on one stem stands for conjugal love; worn as a brooch, soft velvet never harms silk gowns.'},
+ {id:4,name:'戏曲凤冠',nameEn:'Opera Phoenix Crown',theme:'戏曲',usage:'头饰',motif:'mask',c1:'#b03a2e',c2:'#f0c46a',desc:'仿京剧头面凤冠的点绒工艺，以绒代翠、以绒嵌珠，为戏中旦角平添雍容。',descEn:'A Peking-opera style phoenix crown in "dotting velvet" technique — velvet in place of kingfisher blue, set with pearls.'},
+ {id:5,name:'昭君出塞',nameEn:'Zhaojun Beyond the Wall',theme:'戏曲',usage:'摆件',motif:'mask',c1:'#8e4fa0',c2:'#f2cf6b',desc:'取材京剧《昭君出塞》的人物造型绒鸟，风帽披风皆以彩色绒条攒成，形神兼备。',descEn:'A figure piece from the Peking opera "Zhaojun Departs for the Frontier", cloak and hood all built from colored velvet strips.'},
+ {id:6,name:'龙凤呈祥',nameEn:'Dragon & Phoenix',theme:'瑞兽',usage:'礼品',motif:'dragon',c1:'#c1992b',c2:'#a63a3a',desc:'龙凤相映的传统贺礼对件，赠新婚夫妇，取「龙凤呈祥、荣华与共」之意。',descEn:'A paired wedding gift of dragon and phoenix, blessing the couple with harmony and shared prosperity.'},
+ {id:7,name:'辟邪瑞兽',nameEn:'Guardian Beast',theme:'瑞兽',usage:'摆件',motif:'dragon',c1:'#4e7a8a',c2:'#e0a33c',desc:'以绒条盘出的守门小兽，憨态可掬，置于案头书架，寓意平安顺遂。',descEn:'A chubby little guardian beast coiled from velvet strips, kept on desks and shelves for peace and safety.'},
+ {id:8,name:'福寿三多',nameEn:'Three Abundances',theme:'果品',usage:'摆件',motif:'fruit',c1:'#e8a33d',c2:'#c05a3a',desc:'佛手、桃、石榴三果同枝，寓「多福、多寿、多子」，是贺寿厅堂的经典组合。',descEn:"Buddha's hand, peach and pomegranate on one branch — blessings, longevity and offspring — the classic birthday set."},
+ {id:9,name:'榴开百子',nameEn:'Open Pomegranate',theme:'果品',usage:'礼品',motif:'fruit',c1:'#c0453a',c2:'#e8a33d',desc:'绽口的石榴露出饱满籽粒，旧时婚嫁添丁必备贺礼，绒质籽粒粒圆润讨喜。',descEn:'A ripe pomegranate showing plump seeds — the wedding gift wishing many children, each seed round and lovable.'},
+ {id:10,name:'桂圆莲子',nameEn:'Longan & Lotus Seeds',theme:'果品',usage:'胸针',motif:'fruit',c1:'#a6743b',c2:'#ddc98e',desc:'「早生贵子」的口彩果组合，制成小巧胸针，喜宴上赠予宾客，甜意随身穿戴。',descEn:'A lucky-fruit combo punning on "early childbirth", made into dainty brooches given to wedding guests.'}
+];
+
+/* ---------- 展品渲染与筛选（双语） ---------- */
+var filterTheme='全部',filterUsage='全部';
+function chipRow(host,items,cur,cb){
+  host.innerHTML=host.querySelector('.lab').outerHTML;
+  for(var i=0;i<items.length;i++){
+    var b=document.createElement('button');b.type='button';b.className='chip'+(items[i]===cur?' on':'');b.textContent=((typeof FEN!=='undefined')&&FEN[items[i]])?FEN[items[i]]:items[i];
+    b.onclick=(function(v){return function(){cb(v);};})(items[i]);host.appendChild(b);
+  }
+}
+function renderFilters(){
+  chipRow($('themeChips'),['全部','花鸟','戏曲','瑞兽','果品'],filterTheme,function(v){filterTheme=v;renderFilters();renderExhibits();});
+  chipRow($('usageChips'),['全部','头饰','摆件','胸针','礼品'],filterUsage,function(v){filterUsage=v;renderFilters();renderExhibits();});
+}
+function renderExhibits(){
+  var g=$('exhibitGrid');g.innerHTML='';var n=0;
+  for(var i=0;i<EXHIBITS.length;i++){
+    var e=EXHIBITS[i];
+    if((filterTheme!=='全部'&&e.theme!==filterTheme)||(filterUsage!=='全部'&&e.usage!==filterUsage))continue;
+    n++;
+    var d=document.createElement('div');d.className='ex-card';
+    var dn=exDesc(e),cut=LANG==='en'?70:26;
+    d.innerHTML='<div class="ex-art">'+motif(e.motif,e.c1,e.c2)+'</div><div class="ex-body"><h4>'+exName(e)+'</h4>'
+      +'<div class="meta"><span class="badge">'+exBadge(e.theme)+'</span><span class="badge gold">'+exBadge(e.usage)+'</span></div><p>'+dn.slice(0,cut)+'…</p></div>';
+    d.onclick=(function(x){return function(){openExhibit(x);};})(e);
+    g.appendChild(d);
+  }
+  $('exhibitEmpty').style.display=n?'none':'block';
+}
+function openExhibit(e){
+  $('emTitle').textContent=exName(e);
+  $('emArt').innerHTML=motif(e.motif,e.c1,e.c2);
+  $('emMeta').innerHTML='<span class="badge">'+exBadge(e.theme)+'</span> <span class="badge gold">'+exBadge(e.usage)+'</span>';
+  $('emDesc').textContent=exDesc(e);
+  $('exhibitModal').className='modal-mask on';
+}
+
+/* ---------- 虚拟展厅 ---------- */
+var FRAME_POS=[{x:420,z:0},{x:730,z:1},{x:1040,z:2},{x:1420,z:3},{x:1730,z:4},{x:2420,z:5},{x:2730,z:6},{x:2040,z:7}];
+function buildHall(){
+  var c=$('hallCanvas');
+  var old=c.querySelectorAll('.frame');
+  for(var o=0;o<old.length;o++){old[o].parentNode.removeChild(old[o]);}
+  for(var i=0;i<FRAME_POS.length;i++){
+    var p=FRAME_POS[i],e=EXHIBITS[p.z];
+    var f=document.createElement('div');f.className='frame';f.style.left=p.x+'px';
+    f.innerHTML='<div class="fr-art">'+motif(e.motif,e.c1,e.c2)+'</div><div class="fr-name">'+exName(e)+'</div>';
+    f.onclick=(function(x,el){return function(ev){
+      if(dragMoved)return;ev.stopPropagation();openExhibit(x);
+    };})(e,f);
+    c.appendChild(f);
+  }
+}
+var hx=0,hy=0,dragging=false,dragMoved=false,sx=0,sy=0,ox=0,oy=0;
+function clampX(x){var vw=$('hallViewport').clientWidth,max=$('hallCanvas').scrollWidth-vw;max=Math.max(0,max);return Math.min(0,Math.max(-max,x));}
+function clampY(y){return Math.min(60,Math.max(-60,y));}
+function setHall(){$('hallCanvas').style.transform='translate('+clampX(hx)+'px,'+clampY(hy)+'px)';}
+(function(){
+  var vp=$('hallViewport');
+  function down(x,y){dragging=true;dragMoved=false;sx=x;sy=y;ox=hx;oy=hy;vp.className='hall-viewport grabbing';}
+  function move(x,y){if(!dragging)return;var dx=x-sx,dy=y-sy;if(Math.abs(dx)+Math.abs(dy)>6)dragMoved=true;hx=ox+dx;hy=oy+dy;setHall();}
+  function up(){dragging=false;vp.className='hall-viewport';}
+  vp.addEventListener('mousedown',function(e){e.preventDefault();down(e.clientX,e.clientY);});
+  window.addEventListener('mousemove',function(e){move(e.clientX,e.clientY);});
+  window.addEventListener('mouseup',up);
+  vp.addEventListener('touchstart',function(e){down(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  vp.addEventListener('touchmove',function(e){move(e.touches[0].clientX,e.touches[0].clientY);e.preventDefault();},{passive:false});
+  vp.addEventListener('touchend',up);
+  vp.addEventListener('wheel',function(e){hx+= (e.deltaY||e.deltaX);setHall();e.preventDefault();},{passive:false});
+  $('hallReset').onclick=function(){hx=0;hy=0;setHall();};
+  window.addEventListener('resize',setHall);
+})();
+
+/* =========================================================
+   学艺：工艺步骤 / 小百科 / 人物 / 智能解答
+   ========================================================= */
+var STEP_ICONS=[
+ '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M8 16h24v6a10 10 0 01-10 10h-4A10 10 0 018 22z"/><path d="M14 32l-2 5M26 32l2 5M12 16V9a4 4 0 018 0M20 16v-4a3 3 0 016 0"/></svg>',
+ '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6c6 4 10 10 10 17a10 10 0 01-20 0c0-7 4-13 10-17z"/><path d="M20 20v10M15 25l5 5 5-5"/></svg>',
+ '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M6 20h28M10 14v12M16 10v20M22 13v14M28 16v8"/></svg>',
+ '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M8 20h24M12 12v16M28 12v16"/><path d="M18 20a4 4 0 008 0"/></svg>',
+ '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="15" cy="25" r="8"/><circle cx="27" cy="13" r="8"/><path d="M21 19l-3 3"/></svg>',
+ '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="20" cy="16" r="9"/><circle cx="13" cy="27" r="6"/><circle cx="27" cy="27" r="6"/></svg>'
+];
+var STEPS=[
+ ['煮丝','选上好生丝入锅煮练，脱去丝胶成为柔顺的「熟绒」，晾干待用。'],
+ ['染色','以传统染料为熟绒染色，色泽讲究「艳而不俗」，染后梳顺理平。'],
+ ['劈绒','将熟绒对折、下劈分档，梳成一排排薄厚均匀的绒排，是手感功夫。'],
+ ['勾条','把黄铜丝烧退火后对折夹住绒排，双手捻转搓成圆润饱满的「绒条」。'],
+ ['打尖','用剪刀对绒条修剪造型，剪出尖、圆、扁诸形，花型神韵全系于此。'],
+ ['传花','将打尖后的绒条攒聚、盘曲、组合，配上花蕊枝叶，一朵绒花方能「传」成。']
+];
+var STEPS_EN=[
+ ['Boiling silk','Raw silk is boiled to remove gum, becoming soft "mature floss", then dried.'],
+ ['Dyeing','The floss is dyed with traditional colors — vivid yet never garish — then combed smooth.'],
+ ['Splitting','The dyed floss is folded and split into even, paper-thin layers — a pure feel-of-hand skill.'],
+ ['Twisting','Annealed brass wires fold and grip the floss; palms roll them into plump velvet strips.'],
+ ['Trimming','Scissors shape each strip into tips, rounds and flats — the soul of every petal.'],
+ ['Assembling','Trimmed strips are gathered, curled and combined with stamens and leaves — the flower is born.']
+];
+function renderSteps(){
+  var h='';
+  for(var i=0;i<STEPS.length;i++){
+    var st=(LANG==='en'&&STEPS_EN[i])?STEPS_EN[i]:STEPS[i];
+    var head=LANG==='en'?('Step '+(i+1)+' · '+st[0]):('第'+(i+1)+'步 · '+st[0]);
+    h+='<div class="step"><div class="no">'+STEP_ICONS[i]+'</div><div><h4>'+head+'</h4><p>'+st[1]+'</p></div></div>';
+  }
+  $('craftSteps').innerHTML=h;
+}
+var BAIKE=[
+ ['绒花为什么被称为「荣华花」？','「绒花」与「荣华」谐音，佩戴绒花即讨「荣华富贵、诸事如意」的口彩，故民间又称荣华花。'],
+ ['一朵绒花要经过多少道工序？','煮丝、染色、劈绒、勾条、打尖、传花六大核心工序，细分可达数十道，全程无法机器替代。'],
+ ['铜丝在绒花里起什么作用？','退火黄铜丝是绒花的「骨架」：勾条时夹住绒毛搓成绒条，传花时靠铜丝可弯可定的特性塑形。'],
+ ['「宫花」和绒花是什么关系？','绒花唐代已入宫廷，宫中簪戴的绒花称「宫花」，《红楼梦》中周瑞家的送宫花即指此类。'],
+ ['旧时什么场合必须戴绒花？','婚嫁、春节、生子、贺寿等喜庆场合，「一事三节」鬓边簪花是旧俗，尤以红色系为正统。'],
+ ['绒花和戏曲有什么渊源？','京剧旦角头面常以绒花作配，称「点绸」「点绒」，戏装绒花比日常款更夸张华美。'],
+ ['绒花平时如何保养？','避潮避压、防虫防尘，切勿水洗；收纳时平放盒中垫软纸，绒毛压塌可用蒸汽轻熏回弹。'],
+ ['为什么绒花颜色特别「正」？','传统染色以植物染料为主，讲究「红要艳、绿要稳、黄要亮」，褪火后的色彩历久弥新。']
+];
+function renderBaike(){
+  var h='';
+  for(var i=0;i<BAIKE.length;i++){
+    h+='<div class="baike"><span class="flip-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg></span><div class="q">'+BAIKE[i][0]+'</div><div class="a">'+BAIKE[i][1]+'</div></div>';
+  }
+  $('baikeGrid').innerHTML=h;
+  var cards=$('baikeGrid').children;
+  for(var j=0;j<cards.length;j++){cards[j].onclick=function(){this.className=this.className==='baike'?'baike open':'baike';};}
+}
+var PEOPLE=[
+ ['唐代宫廷','宫花之始','相传唐代绒花已作宫廷贡品，宫人鬓边簪「宫花」成风，自此有了「一朵开在鬓边的荣华」。'],
+ ['曹雪芹《红楼梦》','清代文证','《红楼梦》第七回「送宫花」一节，十二枝宫花送与诸钗，正是绒花在清代贵族生活中流行的重要文证。'],
+ ['赵树宪','南京绒花省级非遗传承人','南京绒花代表性传承人，坚守绒花技艺数十年，作品随影视剧装走红，让「发髻上的南京」重回大众视野。'],
+ ['扬州绒花技艺群体','流脉传承','扬州绒花与南京绒花同源异彩，造型丰满、色彩明快，一代代匠人以师徒相授延续这门指尖技艺。']
+];
+function renderPeople(){
+  var h='';
+  for(var i=0;i<PEOPLE.length;i++){
+    h+='<div class="person"><div class="ava">'+motif('flower','#c8506b','#f2cf6b').replace(/96/g,'40')+'</div>'
+      +'<div><h4>'+PEOPLE[i][0]+'</h4><div class="era">'+PEOPLE[i][1]+'</div><p>'+PEOPLE[i][2]+'</p></div></div>';
+  }
+  $('peopleGrid').innerHTML=h;
+}
+/* 智能解答 */
+var KB=[
+ {k:['谐音','荣华','名字','为什么叫'],a:'绒花谐音「荣华」，寓荣华富贵、吉祥如意。旧时逢喜事必簪花讨彩，所以民间又叫它「荣华花」。'},
+ {k:['材料','材质','做的','用什么'],a:'绒花以蚕丝为肉、黄铜丝为骨：生丝煮练成熟绒染色，退火铜丝夹绒搓条。全朵不用一针一线，靠铜丝定型。'},
+ {k:['历史','起源','什么时候','多久'],a:'相传唐代绒花已入宫廷称「宫花」，宋代簪花成风，清代《红楼梦》「送宫花」是著名文证；南京、扬州两脉延续至今，均为非物质文化遗产。'},
+ {k:['工序','做法','工艺','怎么做','步骤'],a:'核心六步：煮丝→染色→劈绒→勾条→打尖→传花。其中勾条（铜丝夹绒搓条）与打尖（剪刀造型）最见功力，可到「学艺」页看完整拆解。'},
+ {k:['勾条','搓'],a:'勾条是把熟绒排夹入两根退火黄铜丝间，双手对搓成圆润绒条的过程——它是绒花一切造型的基本「笔画」。'},
+ {k:['打尖'],a:'打尖是用剪刀对绒条修剪出尖、圆、扁等形状的工序，花、叶、鸟羽的神态全靠这几剪子，讲究「稳、准、快」。'},
+ {k:['传花'],a:'传花是把打尖好的各色绒条攒聚组合、盘曲成型的最后工序，配以花蕊枝叶，一朵绒花至此「传」成。'},
+ {k:['婚嫁','结婚','婚礼','送礼'],a:'婚嫁是绒花的高光场合：新娘簪红色牡丹或并蒂莲寓百年好合；「榴开百子」「桂圆莲子」是添丁贺礼的口彩件；「龙凤呈祥」常作对件相赠。'},
+ {k:['保养','保存','脏了','压塌'],a:'绒花怕潮怕压：平放软盒、垫纸防尘，切勿水洗；绒毛压塌可用蒸汽轻熏回弹，避晒避虫即可久存。'},
+ {k:['戏曲','头面','凤冠','戏'],a:'京剧旦角头面中的「点绒」即绒花，以绒代翠、以绒嵌珠；凤冠、头钗上的绒花比日常款更夸张华美，本馆「戏曲厅」有戏曲凤冠展品。'},
+ {k:['传承人','赵树宪','非遗'],a:'南京绒花为江苏省非物质文化遗产，赵树宪是省级代表性传承人；扬州绒花同列非遗，两脉以师徒相授延续技艺至今。'},
+ {k:['证书','闯关','答题','得分'],a:'到「闯关」页挑战三关共 12 题，总分≥80 即可领取电子证书，成绩会保存到云端荣誉榜，多设备都能查看。'},
+ {k:['红楼梦','宫花','曹雪芹'],a:'《红楼梦》第七回，周瑞家的给诸钗送十二枝「宫花」，所指正是宫廷绒花——它是绒花清代盛行的著名文证。'},
+ {k:['价格','贵吗','买'],a:'绒花为全手工制品，价格随工序复杂度差异较大；本馆定位展示与科普，如需购买建议选择非遗工作室官方渠道。'},
+ {k:['题材','款式','种类'],a:'常见题材有花鸟（喜上眉梢、牡丹）、戏曲（凤冠、人物）、瑞兽（龙凤、辟邪）、果品（福寿三多、榴开百子）；作用上分头饰、摆件、胸针、礼品四类，可在「展品」页按两个维度筛选。'}
+];
+function askBot(q){
+  q=(q||'').toLowerCase();
+  var best=null,bestHit=0;
+  for(var i=0;i<KB.length;i++){
+    var hit=0;
+    for(var j=0;j<KB[i].k.length;j++){if(q.indexOf(KB[i].k[j].toLowerCase())>-1)hit++;}
+    if(hit>bestHit){bestHit=hit;best=KB[i].a;}
+  }
+  return best||'这个问题我还要多学学～ 可以换个问法，或试试这些关键词：材料 / 工序 / 历史 / 婚嫁 / 保养 / 戏曲 / 传承人。';
+}
+function pushMsg(who,txt){
+  var d=document.createElement('div');d.className='msg '+who;d.textContent=txt;
+  $('chatLog').appendChild(d);$('chatLog').scrollTop=$('chatLog').scrollHeight;
+}
+function initChat(){
+  pushMsg('bot','你好呀，我是小绒。关于绒花的一切——历史、材料、工序、婚嫁习俗、保养方法，都可以问我。');
+  var qs=['绒花为什么叫荣华花？','做一朵绒花要几道工序？','绒花怎么保养？','绒花和戏曲有什么关系？'];
+  var h='';
+  for(var i=0;i<qs.length;i++){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=qs[i];
+    b.onclick=(function(v){return function(){pushMsg('user',v);pushMsg('bot',askBot(v));};})(qs[i]);
+    $('quickQ').appendChild(b);
+  }
+}
+function sendChat(){
+  var v=$('chatInput').value.trim();if(!v)return;
+  $('chatInput').value='';pushMsg('user',v);
+  setTimeout(function(){pushMsg('bot',askBot(v));},350);
+}
+$('chatSend').onclick=sendChat;
+$('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat();});
+
+/* =========================================================
+   知识闯关
+   ========================================================= */
+var QUIZ=[
+ {name:'第一关 · 识绒花',qs:[
+   ['绒花柔润的「绒」来自哪种材料？',['羊毛','蚕丝熟绒','化纤棉','马尾毛'],1],
+   ['「绒花」的谐音寓意是？',['平安','长寿','荣华','团圆'],2],
+   ['绒花进入宫廷、时称「宫花」相传始于哪个朝代？',['唐代','明代','汉代','民国'],0],
+   ['下列哪项不是传统绒花的常见题材？',['花鸟','戏曲人物','瑞兽','汽车'],3]
+ ]},
+ {name:'第二关 · 辨工艺',qs:[
+   ['把熟绒排夹入铜丝、搓成基本绒条的工序叫？',['传花','勾条','打尖','劈绒'],1],
+   ['用剪刀为绒条修剪出尖、圆、扁造型的工序叫？',['勾条','煮丝','打尖','染色'],2],
+   ['将各色绒条攒聚组合成一朵完整花的工序叫？',['传花','劈绒','勾条','煮丝'],0],
+   ['生丝需经过哪一步才能变成柔顺的「熟绒」？',['暴晒','煮练脱胶','冷冻','熏香'],1]
+ ]},
+ {name:'第三关 · 知传承',qs:[
+   ['《红楼梦》中「送宫花」的宫花属于哪种工艺？',['绒花','刺绣','玉雕','点翠'],0],
+   ['南京绒花的省级代表性传承人是？',['赵树宪','张小泉','王星记','沈寿'],0],
+   ['婚嫁中「榴开百子」绒花的寓意是？',['早生贵子、多子多福','一路高升','健康长寿','财源广进'],0],
+   ['下列哪个组合寓意「多福、多寿、多子」？',['佛手·桃·石榴','梅·兰·竹','龙·凤·麟','松·鹤·龟'],0]
+ ]}
+];
+var quiz=load(LS_QUIZ,{scores:[null,null,null],certified:false,certNo:''});
+var curLv=-1,curQ=0,curScore=0,answered=false;
+
+function renderLvMap(){
+  var h='';
+  for(var i=0;i<QUIZ.length;i++){
+    var s=quiz.scores[i];
+    h+='<div class="lv-card"><h4>'+QUIZ[i].name+(s!==null?' <span class="score-mark">'+s+'分</span>':'')+'</h4>'
+      +'<p>'+QUIZ[i].qs.length+' 题 · 每题 25 分</p>'
+      +'<button class="mini-btn'+(s!==null?' ghost':'')+'" data-lv="'+i+'">'+(s!==null?'重闯本关':'开始闯关')+'</button></div>';
+  }
+  $('lvMap').innerHTML=h;
+  var bs=$('lvMap').querySelectorAll('button');
+  for(var j=0;j<bs.length;j++){bs[j].onclick=function(){startLevel(parseInt(this.getAttribute('data-lv'),10));};}
+  var done=0,total=0,c=0;
+  for(var k=0;k<3;k++){if(quiz.scores[k]!==null){done++;total+=quiz.scores[k];}}
+  if(done===3){c=Math.round(total/3);$('totalScoreMark').textContent='当前总分：'+c+' 分'+(c>=80?' · 已达领证线':'');}
+  else{$('totalScoreMark').textContent=done>0?('已过 '+done+'/3 关，总分待三关齐后结算'):'当前总分：--';}
+}
+function startLevel(lv){
+  curLv=lv;curQ=0;curScore=0;
+  $('quizPanel').className='card quiz-panel on';
+  showQ();
+  var p=$('quizPanel');if(p.scrollIntoView)p.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function showQ(){
+  answered=false;
+  var qs=QUIZ[curLv].qs;
+  var h='';
+  for(var i=0;i<qs.length;i++){h+='<i class="'+(i<curQ?'done':'')+'"></i>';}
+  $('qProgress').innerHTML=h;
+  var q=qs[curQ];
+  $('qText').textContent='（'+(curQ+1)+'/'+qs.length+'）'+q[0];
+  var opts='';
+  var keys=['A','B','C','D'];
+  for(var j=0;j<q[1].length;j++){
+    opts+='<button type="button" class="opt" data-i="'+j+'"><span class="key">'+keys[j]+'</span>'+q[1][j]+'</button>';
+  }
+  $('qOpts').innerHTML=opts;
+  var bs=$('qOpts').querySelectorAll('.opt');
+  for(var b=0;b<bs.length;b++){
+    bs[b].onclick=function(){
+      if(answered)return;answered=true;
+      var pick=parseInt(this.getAttribute('data-i'),10),right=qs[curQ][2];
+      var all=$('qOpts').querySelectorAll('.opt');
+      all[right].className='opt right';
+      if(pick===right){curScore+=25;}else{this.className='opt wrong';}
+      for(var x=0;x<all.length;x++){all[x].disabled=true;}
+      setTimeout(nextQ,700);
+    };
+  }
+}
+function nextQ(){
+  var qs=QUIZ[curLv].qs;
+  curQ++;
+  if(curQ<qs.length){showQ();return;}
+  quiz.scores[curLv]=curScore;store(LS_QUIZ,quiz);renderLvMap();
+  var allDone=quiz.scores[0]!==null&&quiz.scores[1]!==null&&quiz.scores[2]!==null;
+  var total=allDone?Math.round((quiz.scores[0]+quiz.scores[1]+quiz.scores[2])/3):curScore;
+  var canCert=allDone&&total>=80;
+  $('resultSummary').innerHTML='「'+QUIZ[curLv].name+'」得分：<b>'+curScore+' 分</b>'
+    +(allDone?(' · 三关总分：<b>'+total+' 分</b>'+(canCert?' · 达到领证标准，保存成绩后领取电子证书':'')):' · 还有 '+(3-[quiz.scores[0],quiz.scores[1],quiz.scores[2]].filter(function(x){return x!==null;}).length)+' 关未闯');
+  $('quizPanel').className='card quiz-panel';
+  openResult(allDone?'AllRongHua000Pas':(curLv===0?'Lv1RongHua000001':curLv===1?'Lv2RongHua000002':'Lv3RongHua000003'),total,canCert);
+}
+function openResult(levelId,total,canCert){
+  var f=$('quizForm');
+  f.querySelector('[name="score"]').value=String(total);
+  f.querySelector('[name="certified"]').checked=!!canCert;
+  f.querySelector('[name="certno"]').value=canCert?('RH'+new Date().getFullYear()+'-'+String(Math.floor(1000+Math.random()*9000))):'';
+  f.querySelector('[name="quizdate"]').value=fmtDate(new Date());
+  var sel=f.querySelector('[name="level"]');sel.value=levelId;
+  $('resultModal').className='modal-mask on';
+}
+function fmtDate(d){
+  var m=d.getMonth()+1,day=d.getDate();
+  return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;
+}
+$('skipSave').onclick=function(){$('resultModal').className='modal-mask';};
+$('resetQuiz').onclick=function(){
+  if(!window.confirm('确定要清空闯关进度吗？已保存到云端的成绩不受影响。'))return;
+  quiz={scores:[null,null,null],certified:false,certNo:''};store(LS_QUIZ,quiz);renderLvMap();renderToday();
+};
+
+/* ---------- 电子证书 ---------- */
+function certSVG(name,score,no,date){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">'
+  +'<rect width="420" height="300" fill="#fffdf4"/>'
+  +'<rect x="10" y="10" width="400" height="280" fill="none" stroke="#c8a45c" stroke-width="3" rx="10"/>'
+  +'<rect x="18" y="18" width="384" height="264" fill="none" stroke="#c8a45c" stroke-width="1" rx="6"/>'
+  +'<g>'+motif('flower','#c8506b','#f2cf6b').replace('<svg width="96" height="96"','<svg x="186" y="30" width="48" height="48"')+'</g>'
+  +'<text x="210" y="112" text-anchor="middle" font-size="24" fill="#a63a3a" font-weight="700" letter-spacing="6">绒花知识闯关证书</text>'
+  +'<text x="210" y="150" text-anchor="middle" font-size="13" fill="#7a6f66">兹证明</text>'
+  +'<text x="210" y="182" text-anchor="middle" font-size="22" fill="#3a3230" font-weight="700">'+esc(name)+'</text>'
+  +'<text x="210" y="212" text-anchor="middle" font-size="13" fill="#7a6f66">于绒华云展馆完成三关知识闯关，总得分 '+score+' 分，特发此证。</text>'
+  +'<text x="210" y="240" text-anchor="middle" font-size="12" fill="#b8860b">证书编号：'+esc(no)+'</text>'
+  +'<text x="210" y="262" text-anchor="middle" font-size="12" fill="#7a6f66">绒华云展馆 · '+date+'</text></svg>';
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var lastCert=null;
+function showCert(name,score,no){
+  lastCert={name:name,score:score,no:no};
+  $('certBox').innerHTML=certSVG(name,score,no,fmtDate(new Date()));
+  $('certModal').className='modal-mask on';
+}
+$('certDownload').onclick=function(){
+  if(!lastCert)return;
+  try{
+    var blob=new Blob([certSVG(lastCert.name,lastCert.score,lastCert.no,fmtDate(new Date()))],{type:'image/svg+xml'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='绒花闯关证书-'+lastCert.no+'.svg';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+  }catch(e){alert('当前环境不支持下载，可长按/截图证书保存。');}
+};
+
+/* =========================================================
+   今日导览
+   ========================================================= */
+function renderToday(){
+  var done=0,lastNull=-1;
+  for(var i=0;i<3;i++){if(quiz.scores[i]!==null)done++;else lastNull=i;}
+  var day=new Date().getDate();
+  var tip=BAIKE[day%BAIKE.length];
+  var pick=EXHIBITS[day%EXHIBITS.length];
+  var h='';
+  if(done===0){
+    h+='<div class="today-item urge"><span class="tag">'+T('待办','To-do')+'</span><span>'+T('今日份知识闯关还未开始，三关 12 题，通关可领电子证书。','The quiz challenge awaits: 3 levels, 12 questions, and an e-certificate.')+'</span><button class="mini-btn" id="goQuiz1">'+T('去闯关','Start')+'</button></div>';
+  }else if(done<3){
+    h+='<div class="today-item urge"><span class="tag">'+T('待办','To-do')+'</span><span>'+T('闯关进行中（'+done+'/3），还差「'+QUIZ[lastNull].name+'」未通过，证书在向你招手。','Quiz in progress ('+done+'/3) — one more level to go for the certificate.')+'</span><button class="mini-btn" id="goQuiz2">'+T('继续闯关','Continue')+'</button></div>';
+  }else{
+    var t=Math.round((quiz.scores[0]+quiz.scores[1]+quiz.scores[2])/3);
+    h+='<div class="today-item"><span class="tag">'+T('完成','Done')+'</span><span>'+T('三关已全部通过，总分 '+t+' 分'+(t>=80?'，电子证书已到手，欢迎随时重闯刷分。':'，再接再厉冲 80 分领证。'),'All levels cleared, total '+t+' points'+(t>=80?'. Certificate earned — retry anytime!':' — push past 80 to earn the certificate.'))+'</span><button class="mini-btn ghost" id="goQuiz3">'+T('再闯一次','Retry')+'</button></div>';
+  }
+  h+='<div class="today-item"><span class="tag">'+T('百科','Wiki')+'</span><span><b>'+tip[0]+'</b><br>'+tip[1]+'</span></div>';
+  h+='<div class="today-item"><span class="tag">'+T('推荐','Pick')+'</span><span>'+T('今日推荐展品：<b>'+pick.name+'</b>（'+pick.theme+' · '+pick.usage+'）——'+pick.desc,'Today\'s pick: <b>'+exName(pick)+'</b> ('+exBadge(pick.theme)+' · '+exBadge(pick.usage)+') — '+exDesc(pick))+'</span><button class="mini-btn ghost" id="goHall">'+T('去展厅看','View in Hall')+'</button></div>';
+  $('todayList').innerHTML=h;
+  var b1=$('goQuiz1'),b2=$('goQuiz2'),b3=$('goQuiz3'),b4=$('goHall');
+  var go=function(){document.querySelector('#tabs button[data-tab="quiz"]').click();};
+  if(b1)b1.onclick=go;if(b2)b2.onclick=go;if(b3)b3.onclick=go;
+  if(b4)b4.onclick=function(){document.querySelector('#tabs button[data-tab="hall"]').click();};
+}
+
+/* ---------- 导出备份 ---------- */
+$('exportBtn').onclick=function(){
+  try{
+    var data={exportedAt:new Date().toISOString(),settings:settings,quizProgress:quiz,honorSnapshot:lastHonor};
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ronghua-backup-'+fmtDate(new Date())+'.json';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+  }catch(e){alert('导出失败，请重试。');}
+};
+
+/* ---------- 弹窗关闭 ---------- */
+var closes=document.querySelectorAll('[data-close]');
+for(var ci=0;ci<closes.length;ci++){closes[ci].onclick=function(){
+  $(this.getAttribute('data-close')).className='modal-mask';
+};}
+var masks=document.querySelectorAll('.modal-mask');
+for(var mi=0;mi<masks.length;mi++){masks[mi].addEventListener('click',function(e){
+  if(e.target===this)this.className='modal-mask';
+});}
+
+/* =========================================================
+   资料库数据表：云端互动记录（成绩保存 / 荣誉榜 / 示例清理）
+   ========================================================= */
+var lastHonor=[];
+function honorRowHtml(r,rank){
+  var name=r['昵称']||'游客',lv=r['关卡']||'--',sc=r['得分'],cert=r['获得证书'],no=r['证书编号']||'';
+  var dt=r['答题日期']?String(r['答题日期']).slice(0,10):'--';
+  var isSample=String(name).indexOf('示例·')===0;
+  return '<tr><td class="hb-name">'+esc(name)+(isSample?'<span class="sample-chip">示例</span>':'')+'</td>'
+   +'<td class="hb-level">'+esc(lv)+'</td>'
+   +'<td class="hb-score">'+(sc===null||sc===undefined?'--':sc)+'</td>'
+   +'<td class="hb-cert'+(cert?' yes':'')+'">'+(cert?('已获证 '+(no?('· '+esc(no)):'')):'--')+'</td>'
+   +'<td class="hb-date">'+dt+'</td></tr>';
+}
+function renderHonor(rows){
+  lastHonor=rows;
+  if(!rows.length){$('honorList').innerHTML='<tr><td colspan="5" style="color:var(--sub);text-align:center">还没有闯关记录，去争第一个上榜吧</td></tr>';return;}
+  var h='';
+  for(var i=0;i<rows.length&&i<20;i++){h+=honorRowHtml(rows[i],i+1);}
+  $('honorList').innerHTML=h;
+}
+function loadHonor(){
+  if(!dbReady){renderHonor([]);return;}
+  syncState('busy','同步中');
+  dbQuery().then(function(rows){lastHonor=rows;renderHonor(rows);syncState('ok','已同步');})
+  .catch(function(){renderHonor(lastHonor||[]);syncState('off','离线模式');});
+}
+var db=null;
+function dbQuery(){
+  return db.query({databaseId:DATABASE_ID,sorts:[{property:'得分',direction:'descending'}],pageSize:50})
+    .then(function(res){return (res&&res.results)?res.results:[];});
+}
+
+if(hasSDK){
+  db=window.__SMART_PAGE__.database;
+  /* 关卡下拉选项动态渲染（来自表 schema，不硬编码） */
+  db.getSchema({databaseId:DATABASE_ID}).then(function(schema){
+    var sel=document.querySelector('#quizForm select[name="level"]');
+    if(sel){
+      var keep=sel.value;
+      sel.innerHTML='<option value="">请选择</option>';
+      var props=(schema&&schema.properties)||[];
+      for(var i=0;i<props.length;i++){
+        if(props[i].name==='关卡'&&props[i].config&&props[i].config.options){
+          var opts=props[i].config.options;
+          for(var j=0;j<opts.length;j++){
+            var o=document.createElement('option');o.value=opts[j].id;o.textContent=opts[j].text;sel.appendChild(o);
+          }
+        }
+      }
+      sel.value=keep;
+    }
+    dbReady=true;
+    /* 昵称本地缓存回填 */
+    var cached=load(LS_FORM,{});
+    if(cached&&cached.nickname){var ni=document.querySelector('#quizForm input[name="nickname"]');if(ni&&!ni.value)ni.value=cached.nickname;}
+    loadHonor();
+  }).catch(function(){dbReady=false;renderHonor([]);syncState('off','离线模式');});
+  /* 建议表：类型选项动态渲染 + 建议墙加载 */
+  db.getSchema({databaseId:'87INqVTTqsZGuWbGyATDSC'}).then(function(schema){
+    dbReady=true;
+    var sel=document.querySelector('#suggestType');
+    if(sel){
+      var props=(schema&&schema.properties)||[];
+      for(var i=0;i<props.length;i++){
+        if(props[i].name==='建议类型'&&props[i].config&&props[i].config.options){
+          for(var j=0;j<props[i].config.options.length;j++){
+            var o=document.createElement('option');o.value=props[i].config.options[j].id;o.textContent=props[i].config.options[j].text;sel.appendChild(o);
+          }
+        }
+      }
+    }
+    loadSuggestions();
+  }).catch(function(){renderSug([]);});
+}else{
+  renderHonor([]);syncState('off','离线模式');
+}
+
+/* 昵称输入本地缓存（debounce 300ms，提交成功后清除） */
+(function(){
+  var ni=document.querySelector('#quizForm input[name="nickname"]');
+  var t=null;
+  ni.addEventListener('input',function(){
+    clearTimeout(t);
+    t=setTimeout(function(){store(LS_FORM,{nickname:ni.value});},300);
+  });
+})();
+
+/* 成绩提交 → 云端记录 */
+$('quizForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=this;
+  var nickname=f.querySelector('[name="nickname"]').value.trim();
+  var level=f.querySelector('[name="level"]').value;
+  if(!nickname){f.querySelector('[name="nickname"]').focus();return;}
+  if(!level){alert('请选择要记录的关卡');return;}
+  var score=parseInt(f.querySelector('[name="score"]').value,10)||0;
+  var certified=f.querySelector('[name="certified"]').checked;
+  var certno=f.querySelector('[name="certno"]').value;
+  var quizdate=f.querySelector('[name="quizdate"]').value||fmtDate(new Date());
+  var btn=$('submitQuiz');btn.disabled=true;btn.textContent='保存中…';
+
+  function refreshHonorBoard(){
+    loadHonor();
+    setTimeout(function(){
+      loadHonor();
+      var hl=$('honorList');
+      if(hl&&hl.scrollIntoView){hl.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    },1800);
+  }
+  function done(){
+    btn.disabled=false;btn.textContent='保存成绩';
+    try{localStorage.removeItem(LS_FORM);}catch(e2){}
+    $('resultModal').className='modal-mask';
+    setTimeout(refreshHonorBoard,400);
+    if(certified){
+      quiz.certified=true;quiz.certNo=certno;store(LS_QUIZ,quiz);
+      setTimeout(function(){showCert(nickname,score,certno);},600);
+    }else{
+      setTimeout(function(){alert('成绩已保存，荣誉榜见～');},500);
+    }
+  }
+  if(!dbReady){alert('当前处于离线模式，成绩暂未上云，恢复联网后重新提交即可。');done();return;}
+  var properties={};
+  properties['昵称']={text:nickname};
+  properties['关卡']={select:level};
+  properties['得分']={number:score};
+  properties['获得证书']={checkbox:certified};
+  properties['证书编号']={text:certno};
+  properties['答题日期']={date:quizdate};
+  db.addRecord({databaseId:DATABASE_ID,properties:properties}).then(done).catch(function(){
+    btn.disabled=false;btn.textContent='保存成绩';
+    alert('保存失败，请稍后重试（离线模式下成绩不会丢失，可稍后重新提交）。');
+  });
+});
+
+/* 清除示例数据（二次确认） */
+$('clearSample').onclick=function(){
+  if(!window.confirm('将删除荣誉榜中所有带「示例」标记的演示记录，确认清除？'))return;
+  if(!dbReady){alert('离线模式，无法操作云端数据');return;}
+  db.query({databaseId:DATABASE_ID,filter:{property:{property:'昵称',text:{contains:'示例·'}}},pageSize:100})
+    .then(function(res){
+      var rows=(res&&res.results)?res.results:[];
+      if(!rows.length){alert('没有示例数据');return;}
+      var chain=Promise.resolve();
+      for(var i=0;i<rows.length;i++){
+        (function(rid){chain=chain.then(function(){return db.deleteRecord({databaseId:DATABASE_ID,recordId:rid});});})(rows[i]._id);
+      }
+      chain.then(loadHonor).catch(function(){alert('部分删除失败，请重试');loadHonor();});
+    }).catch(function(){alert('查询失败，请重试');});
+};
+$('refreshHonor').onclick=loadHonor;
+
+/* =========================================================
+   国际驿站 International Corner（第二期：双语 + 讲解教程 + 英文短片）
+   ========================================================= */
+var THEME_EN={'花鸟':'Flowers & Birds','戏曲':'Opera','瑞兽':'Beasts','果品':'Fruits'};
+var USAGE_EN={'头饰':'Hairwear','摆件':'Ornament','胸针':'Brooch','礼品':'Gift'};
+var FEN={'全部':'All'};
+(function(){var k;for(k in THEME_EN){FEN[k]=THEME_EN[k];}for(k in USAGE_EN){FEN[k]=USAGE_EN[k];}})();
+var I18N={
+ '导览':'Guide','展品':'Exhibits','展厅':'Hall','学艺':'Craft','闯关':'Quiz','国际':'EN',
+ '今日导览':"Today's Guide",
+ '绒花 · 一朵开了一千年的花':'Ronghua · A Flower Blooming for a Thousand Years',
+ '展品陈列':'Exhibition Gallery',
+ '点击展品卡可查看详情；可按「题材」与「作用」两个维度交叉筛选。':'Tap a card for details; filter by motif and by use.',
+ '题材':'Motif','作用':'Use',
+ '虚拟展厅':'Virtual Hall',
+ '按住画面拖拽即可左右逛展，点击展框查看展品详情。':'Hold and drag to stroll through the hall; tap a frame for details.',
+ '回到入口':'Back to Entrance',
+ '花·鸟·厅':'Flower & Bird Hall','戏·曲·厅':'Opera Hall','瑞·兽·果·品·厅':'Beasts & Fruits Hall',
+ '按住拖动逛展 · 触屏/鼠标均可':'Drag to explore · touch or mouse',
+ '完整工艺拆解':'Craft Breakdown',
+ '一朵绒花要经过以下六步核心工序、数十道细节操作，全程手工完成。':'A velvet flower goes through six core steps and dozens of details, all done by hand.',
+ '工艺动画示意 · 勾条':'Craft Animation · Twisting',
+ '铜丝夹绒 · 双手对搓成条':'Brass wire grips the floss; roll palms into a strip',
+ '对搓':'roll',
+ '工艺小百科':'Craft Wiki',
+ '点击卡片翻看答案。':'Tap a card to flip the answer.',
+ '历史人物与传承人':'Figures & Inheritors',
+ '小绒知道 · 智能解答':'Ask XiaoRong',
+ '知识闯关':'Quiz Challenge',
+ '三关共 12 题，每题 25 分。三关全部完成且总分不低于 80 分，可领取电子证书（成绩实时云端保存）。':'Three levels, 12 questions, 25 points each. Finish all three with 80+ to earn an e-certificate (scores saved to the cloud).',
+ '荣誉榜':'Honor Board',
+ '数据来自云端互动记录表，多设备实时同步。带「示例」标记的是演示数据，可一键清除。':'Live data synced from the cloud. Rows marked "示例" are samples and can be cleared.',
+ '导出 JSON 备份':'Export JSON',
+ '成绩云端自动同步 · 本按钮导出本地快照留存':'Scores sync to the cloud · this button exports a local snapshot',
+  '当前总分：--':'Total: --',
+  '还没有闯关记录，去争第一个上榜吧':'No records yet — be the first on the board!',
+  '集思广益 · Open Call':'Ideas & Open Call',
+  '请选择类型':'Select a type',
+  '清除示例建议':'Clear Sample Ideas',
+  '加载中…':'Loading…',
+  '还没有建议，来提第一条吧':'No ideas yet — be the first to share!'
+};
+function T(zh,en){return LANG==='en'?en:zh;}
+function exName(e){return (LANG==='en'&&e.nameEn)?e.nameEn:e.name;}
+function exDesc(e){return (LANG==='en'&&e.descEn)?e.descEn:e.desc;}
+function exBadge(t){return LANG==='en'?(FEN[t]||t):t;}
+function walkText(root){
+  if(!root)return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n;
+  while((n=w.nextNode())){
+    var v=n.nodeValue;
+    if(!v||!v.replace(/^\s+|\s+$/g,''))continue;
+    if(typeof n._zh==='undefined')n._zh=v;
+    if(LANG==='en'){
+      var k=n._zh.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
+      n.nodeValue=I18N[k]||n._zh;
+    }else{
+      n.nodeValue=n._zh;
+    }
+  }
+}
+function applyLang(){
+  walkText(document.getElementById('tabs'));
+  walkText(document.querySelector('main'));
+  document.body.setAttribute('data-lang',LANG);
+  var lt=$('langToggle');
+  if(lt){lt.textContent=LANG==='en'?'EN':'中/EN';lt.title=LANG==='en'?'切换回中文 / Switch to Chinese':'中英切换 / Switch to English';}
+  settings.lang=LANG;store(LS_SETTINGS,settings);
+  renderFilters();renderExhibits();buildHall();renderSteps();renderToday();
+  if(typeof renderIntl==='function'){renderIntl();}
+  if(typeof loadSuggestions==='function'){loadSuggestions();}
+}
+(function(){
+  var lt=$('langToggle');
+  if(lt){lt.onclick=function(){LANG=(LANG==='en')?'zh':'en';applyLang();};}
+})();
+
+/* ---------- 英文短片 ---------- */
+var LS_VIDEOS='wb_ronghua_exhibit_videos';
+var DEF_VIDEOS=[
+ {title:'Ronghua: China\'s Velvet Flowers',desc:'绒花总览短片 · 英文',url:''},
+ {title:'How Velvet Flowers Are Made',desc:'绒花工艺纪录短片 · 英文',url:''},
+ {title:'Ronghua on the Opera Stage',desc:'戏曲绒花主题短片 · 英文',url:''}
+];
+var PLAY_SVG='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor"/></svg>';
+function getUserVideos(){var u=load(LS_VIDEOS,[]);return (u&&u.length)?u:[];}
+function renderIntl(){
+  var g=$('videoGrid');if(!g)return;
+  g.innerHTML='';
+  var all=DEF_VIDEOS.concat(getUserVideos());
+  for(var i=0;i<all.length;i++){
+    (function(v,idx){
+      var c=document.createElement('div');c.className='video-card';
+      var hasUrl=/^https?:\/\//.test(v.url||'');
+      c.innerHTML='<div class="vc-art">'+PLAY_SVG+'</div><h4>'+esc(v.title)+'</h4><p>'+esc(v.desc||'')+'</p><div class="vc-acts"></div>';
+      var acts=c.querySelector('.vc-acts');
+      if(hasUrl){
+        var a=document.createElement('a');a.className='mini-btn';a.href=v.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=LANG==='en'?'Watch':'观看';
+        acts.appendChild(a);
+      }else{
+        var b=document.createElement('button');b.type='button';b.className='mini-btn ghost';b.disabled=true;b.textContent=LANG==='en'?'Link coming soon':'链接待补充';
+        acts.appendChild(b);
+      }
+      if(idx>=DEF_VIDEOS.length){
+        var del=document.createElement('button');del.type='button';del.className='mini-btn ghost';del.textContent=LANG==='en'?'Remove':'删除';
+        del.onclick=function(){
+          if(!window.confirm(LANG==='en'?'Remove this video?':'确定删除这条短片？'))return;
+          var u=getUserVideos();u.splice(idx-DEF_VIDEOS.length,1);store(LS_VIDEOS,u);renderIntl();
+        };
+        acts.appendChild(del);
+      }
+      g.appendChild(c);
+    })(all[i],i);
+  }
+}
+(function(){
+  var f=$('videoForm');
+  if(f){f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var t=$('videoTitle').value.replace(/^\s+|\s+$/g,''),u=$('videoUrl').value.replace(/^\s+|\s+$/g,'');
+    if(!t||!u){alert(LANG==='en'?'Please fill in both title and link.':'标题和链接都要填哦');return;}
+    if(!/^https?:\/\//.test(u)){alert(LANG==='en'?'Link must start with http(s)://':'链接需要以 http(s):// 开头');return;}
+    var list=getUserVideos();list.push({title:t,desc:LANG==='en'?'Added by producer':'制作人添加',url:u});
+    store(LS_VIDEOS,list);
+    $('videoTitle').value='';$('videoUrl').value='';renderIntl();
+  });}
+})();
+
+/* ---------- 话术复制 ---------- */
+(function(){
+  var btns=document.querySelectorAll('[data-copy]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick=function(){
+      var box=document.getElementById(this.getAttribute('data-copy'));
+      if(!box)return;
+      var txt=box.textContent.replace(/^\s+|\s+$/g,'');
+      var self=this,old=oldLabel(self);
+      function ok(){
+        self.textContent='已复制 Copied';
+        setTimeout(function(){self.textContent=old;},1600);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(ok,function(){fallback();});
+      }else{fallback();}
+      function fallback(){
+        try{
+          var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();
+        }catch(e){alert(LANG==='en'?'Copy failed — please select the text manually.':'复制失败，请手动选择文本复制');}
+      }
+    };
+  }
+  function oldLabel(b){return b.textContent.indexOf('已复制')===0?'复制话术 Copy':b.textContent;}
+})();
+
+/* =========================================================
+   集思广益：云端建议收集
+   ========================================================= */
+var SUG_TYPE_EN={'网站排版':'Layout','栏目设定':'Sections','非遗传承':'Heritage','数字化非遗':'Digitalization','其他':'Other'};
+function loadSuggestions(){
+  if(!dbReady){renderSug([]);return;}
+  db.query({databaseId:'87INqVTTqsZGuWbGyATDSC',sorts:[{property:'提交日期',direction:'descending'}],pageSize:50})
+    .then(function(res){renderSug((res&&res.results)?res.results:[]);})
+    .catch(function(){renderSug([]);});
+}
+function sugStatusClass(t){
+  t=String(t||'');
+  if(t.indexOf('已采纳')===0)return 'ad';
+  if(t.indexOf('已规划')===0)return 'pl';
+  return 'st';
+}
+function renderSug(rows){
+  var box=$('sugList');
+  if(!box)return;
+  if(!rows.length){box.innerHTML='<div class="sug-empty">'+(LANG==='en'?'No ideas yet — be the first to share!':'还没有建议，来提第一条吧')+'</div>';return;}
+  var h='';
+  for(var i=0;i<rows.length&&i<16;i++){
+    var r=rows[i];
+    var name=r['昵称']||(LANG==='en'?'Guest':'游客');
+    var type=r['建议类型']||(LANG==='en'?'Other':'其他');
+    var title=r['建议标题']||'';
+    var body=r['建议内容']||'';
+    var st=r['建议状态']||(LANG==='en'?'Pending':'待评估');
+    var dt=r['提交日期']?String(r['提交日期']).slice(0,10):'';
+    var isSample=String(name).indexOf('示例·')===0;
+    var stEn=(st==='待评估')?'Pending':(st==='已采纳')?'Adopted':'Planned';
+    h+='<div class="sug-item">'
+      +'<h5>'+esc(title)+'</h5>'
+      +'<p>'+esc(body)+'</p>'
+      +'<div class="sug-meta">'
+      +'<span class="badge">'+(LANG==='en'?(SUG_TYPE_EN[type]||type):type)+'</span>'
+      +'<span class="badge '+sugStatusClass(st)+'">'+(LANG==='en'?stEn:st)+'</span>'
+      +(isSample?'<span class="sample-chip">示例</span>':'')
+      +'<span>'+esc(name)+'</span><span>'+dt+'</span>'
+      +'</div></div>';
+  }
+  box.innerHTML=h;
+}
+(function(){
+  var f=$('suggestForm');
+  if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nick=$('sugNick').value.replace(/^\s+|\s+$/g,'');
+    var type=$('suggestType').value;
+    var title=$('sugTitle').value.replace(/^\s+|\s+$/g,'');
+    var body=$('sugBody').value.replace(/^\s+|\s+$/g,'');
+    if(!nick){$('sugNick').focus();alert(LANG==='en'?'Please leave your nickname.':'请留下你的昵称');return;}
+    if(!type){alert(LANG==='en'?'Please pick a type.':'请选择建议类型');return;}
+    if(!title){$('sugTitle').focus();alert(LANG==='en'?'Please give your idea a title.':'请填建议标题');return;}
+    if(!body){$('sugBody').focus();alert(LANG==='en'?'Please write some details.':'请填写建议内容');return;}
+    if(!dbReady){alert(LANG==='en'?'Offline mode — please retry when back online.':'当前离线，联网后再提交即可');return;}
+    var btn=$('submitSug');btn.disabled=true;btn.textContent=LANG==='en'?'Saving…':'提交中…';
+    var properties={};
+    properties['昵称']={text:nick};
+    properties['建议类型']={select:type};
+    properties['建议标题']={text:title};
+    properties['建议内容']={text:body};
+    properties['建议状态']={select:'SugStPending000'};
+    properties['提交日期']={date:fmtDate(new Date())};
+    db.addRecord({databaseId:'87INqVTTqsZGuWbGyATDSC',properties:properties}).then(function(){
+      btn.disabled=false;btn.textContent=LANG==='en'?'Submit':'提交建议';
+      $('sugTitle').value='';$('sugBody').value='';
+      alert(LANG==='en'?'Thank you! Your idea is in the box.':'谢谢！建议已进入云端建议库，团队会定期评估～');
+      loadSuggestions();
+    }).catch(function(){
+      btn.disabled=false;btn.textContent=LANG==='en'?'Submit':'提交建议';
+      alert(LANG==='en'?'Submit failed, please retry.':'提交失败，请稍后重试');
+    });
+  });
+})();
+/* 清除示例建议（二次确认） */
+(function(){
+  var b=$('clearSugSample');
+  if(!b)return;
+  b.onclick=function(){
+    if(!window.confirm(LANG==='en'?'Delete sample ideas?':'将删除建议墙中所有带「示例」标记的演示建议，确认清除？'))return;
+    if(!dbReady){alert(LANG==='en'?'Offline mode, cannot modify cloud data.':'离线模式，无法操作云端数据');return;}
+    db.query({databaseId:'87INqVTTqsZGuWbGyATDSC',filter:{property:{property:'昵称',text:{contains:'示例·'}}},pageSize:100})
+      .then(function(res){
+        var rows=(res&&res.results)?res.results:[];
+        if(!rows.length){alert(LANG==='en'?'No sample ideas.':'没有示例建议');return;}
+        var chain=Promise.resolve();
+        for(var i=0;i<rows.length;i++){
+          (function(rid){chain=chain.then(function(){return db.deleteRecord({databaseId:'87INqVTTqsZGuWbGyATDSC',recordId:rid});});})(rows[i]._id);
+        }
+        chain.then(function(){loadSuggestions();alert(LANG==='en'?'Sample ideas cleared.':'示例建议已清除');})
+          .catch(function(){alert(LANG==='en'?'Partial delete failed, please retry.':'部分删除失败，请重试');loadSuggestions();});
+      }).catch(function(){alert(LANG==='en'?'Query failed, please retry.':'查询失败，请重试');});
+  };
+})();
+
+/* =========================================================
+   初始化
+   ========================================================= */
+renderFilters();renderExhibits();buildHall();renderSteps();renderBaike();renderPeople();initChat();renderLvMap();renderToday();setHall();renderIntl();loadSuggestions();
+if(LANG==='en'){applyLang();}
+})();
+</script>
+</body>
+</html>
